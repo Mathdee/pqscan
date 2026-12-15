@@ -13,7 +13,7 @@ inputs:
     description: Fail when a NEW finding at or above this severity appears (low, medium, high). Existing findings never fail the build.
     default: high
   upload-sarif:
-    description: Upload SARIF to GitHub code scanning (needs `security-events: write`).
+    description: "Upload SARIF to GitHub code scanning (needs the security-events: write permission)."
     default: "true"
 
 runs:
