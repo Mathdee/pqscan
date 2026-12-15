@@ -1,0 +1,98 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+demo-bottle/saml/advanced_settings.json	14		x		"signatureAlgorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",	y
+demo-django/saml/advanced_settings.json	14		x		"signatureAlgorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",	y
+demo-flask/saml/advanced_settings.json	14		x		"signatureAlgorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",	y
+demo_pyramid/demo_pyramid/saml/advanced_settings.json	14		x		"signatureAlgorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",	y
+docs/saml2/searchindex.js	1		x		Search.setIndex({docnames:["index","modules","onelogin","onelogin.saml2"],envversion:{"sphinx.domains.c":1,"sphinx.domains.changeset":1,"sphinx.domains.cpp":1,"	n
+src/onelogin/saml2/auth.py	498		x		def build_request_signature(self, saml_request, relay_state, sign_algorithm=OneLogin_Saml2_Constants.RSA_SHA1):	y
+src/onelogin/saml2/auth.py	513		x		def build_response_signature(self, saml_response, relay_state, sign_algorithm=OneLogin_Saml2_Constants.RSA_SHA1):	y
+src/onelogin/saml2/auth.py	527		x		def __build_signature(self, saml_data, relay_state, saml_type, sign_algorithm=OneLogin_Saml2_Constants.RSA_SHA1):	y
+src/onelogin/saml2/auth.py	553				dsig_ctx = xmlsec.DSigCtx()	y
+src/onelogin/saml2/auth.py	554				dsig_ctx.signKey = xmlsec.Key.loadMemory(key, xmlsec.KeyDataFormatPem, None)	y
+src/onelogin/saml2/auth.py	563		x		OneLogin_Saml2_Constants.DSA_SHA1: xmlsec.TransformDsaSha1,	n
+src/onelogin/saml2/auth.py	564		x		OneLogin_Saml2_Constants.RSA_SHA1: xmlsec.TransformRsaSha1,	y
+src/onelogin/saml2/auth.py	565		x		OneLogin_Saml2_Constants.RSA_SHA256: xmlsec.TransformRsaSha256,	y
+src/onelogin/saml2/auth.py	566		x		OneLogin_Saml2_Constants.RSA_SHA384: xmlsec.TransformRsaSha384,	y
+src/onelogin/saml2/auth.py	567		x		OneLogin_Saml2_Constants.RSA_SHA512: xmlsec.TransformRsaSha512	y
+src/onelogin/saml2/auth.py	569				sign_algorithm_transform = sign_algorithm_transform_map.get(sign_algorithm, xmlsec.TransformRsaSha1)	y
+src/onelogin/saml2/auth.py	571				signature = dsig_ctx.signBinary(str(msg), sign_algorithm_transform)	y
+src/onelogin/saml2/constants.py	105		x		DSA_SHA1 = 'http://www.w3.org/2000/09/xmldsig#dsa-sha1'	n
+src/onelogin/saml2/constants.py	106		x		RSA_SHA1 = 'http://www.w3.org/2000/09/xmldsig#rsa-sha1'	y
+src/onelogin/saml2/constants.py	107		x		RSA_SHA256 = 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256'	y
+src/onelogin/saml2/constants.py	108		x		RSA_SHA384 = 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha384'	y
+src/onelogin/saml2/constants.py	109		x		RSA_SHA512 = 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha512'	y
+src/onelogin/saml2/constants.py	115		x		AES256_CBC = 'http://www.w3.org/2001/04/xmlenc#aes256-cbc'	n
+src/onelogin/saml2/constants.py	116		x		RSA_1_5 = 'http://www.w3.org/2001/04/xmlenc#rsa-1_5'	y
+src/onelogin/saml2/constants.py	117		x		RSA_OAEP_MGF1P = 'http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p'	y
+src/onelogin/saml2/constants.py	120		x		DEPRECATED_ALGORITHMS = [DSA_SHA1, RSA_SHA1, SHA1]	n
+src/onelogin/saml2/logout_request.py	392		x		sign_alg = OneLogin_Saml2_Constants.RSA_SHA1	y
+src/onelogin/saml2/logout_response.py	142		x		sign_alg = OneLogin_Saml2_Constants.RSA_SHA1	y
+src/onelogin/saml2/metadata.py	204		x		def sign_metadata(metadata, key, cert, sign_algorithm=OneLogin_Saml2_Constants.RSA_SHA256, digest_algorithm=OneLogin_Saml2_Constants.SHA256):	y
+src/onelogin/saml2/settings.py	303		x		self.__security.setdefault('signatureAlgorithm', OneLogin_Saml2_Constants.RSA_SHA256)	y
+src/onelogin/saml2/utils.py	227		x		private_key = private_key.replace('-----BEGIN RSA PRIVATE KEY-----', '')	n
+src/onelogin/saml2/utils.py	228		x		private_key = private_key.replace('-----END RSA PRIVATE KEY-----', '')	n
+src/onelogin/saml2/utils.py	231		x		private_key = "-----BEGIN RSA PRIVATE KEY-----\n" + "\n".join(wrap(private_key, 64)) + "\n-----END RSA PRIVATE KEY-----\n"	n
+src/onelogin/saml2/utils.py	609		x		elif line == '-----BEGIN PUBLIC KEY-----' or line == '-----BEGIN RSA PRIVATE KEY-----':	n
+src/onelogin/saml2/utils.py	701				key_data = xmlsec.Key.load(file_cert.name, xmlsec.KeyDataFormatCertPem, None)	y
+src/onelogin/saml2/utils.py	711				enc_key = key_info.addEncryptedKey(xmlsec.TransformRsaOaep)	y
+src/onelogin/saml2/utils.py	819				key = xmlsec.Key.loadMemory(key, xmlsec.KeyDataFormatPem, None)	y
+src/onelogin/saml2/utils.py	842		x		def add_sign(xml, key, cert, debug=False, sign_algorithm=OneLogin_Saml2_Constants.RSA_SHA256, digest_algorithm=OneLogin_Saml2_Constants.SHA256):	y
+src/onelogin/saml2/utils.py	899		x		OneLogin_Saml2_Constants.DSA_SHA1: xmlsec.TransformDsaSha1,	n
+src/onelogin/saml2/utils.py	900		x		OneLogin_Saml2_Constants.RSA_SHA1: xmlsec.TransformRsaSha1,	y
+src/onelogin/saml2/utils.py	901		x		OneLogin_Saml2_Constants.RSA_SHA256: xmlsec.TransformRsaSha256,	y
+src/onelogin/saml2/utils.py	902		x		OneLogin_Saml2_Constants.RSA_SHA384: xmlsec.TransformRsaSha384,	y
+src/onelogin/saml2/utils.py	903		x		OneLogin_Saml2_Constants.RSA_SHA512: xmlsec.TransformRsaSha512	y
+src/onelogin/saml2/utils.py	905				sign_algorithm_transform = sign_algorithm_transform_map.get(sign_algorithm, xmlsec.TransformRsaSha1)	y
+src/onelogin/saml2/utils.py	951				dsig_ctx = xmlsec.DSigCtx()	y
+src/onelogin/saml2/utils.py	952				sign_key = xmlsec.Key.loadMemory(key, xmlsec.KeyDataFormatPem, None)	y
+src/onelogin/saml2/utils.py	959				dsig_ctx.sign(signature)	y
+src/onelogin/saml2/utils.py	1188				dsig_ctx = xmlsec.DSigCtx(mngr)	y
+src/onelogin/saml2/utils.py	1190				dsig_ctx = xmlsec.DSigCtx()	y
+src/onelogin/saml2/utils.py	1191				dsig_ctx.signKey = xmlsec.Key.load(file_cert.name, xmlsec.KeyDataFormatCertPem, None)	y
+src/onelogin/saml2/utils.py	1198				dsig_ctx.verify(signature_node)	y
+src/onelogin/saml2/utils.py	1210		x		def validate_binary_sign(signed_query, signature, cert=None, algorithm=OneLogin_Saml2_Constants.RSA_SHA1, debug=False):	y
+src/onelogin/saml2/utils.py	1237				dsig_ctx = xmlsec.DSigCtx()	y
+src/onelogin/saml2/utils.py	1240				dsig_ctx.signKey = xmlsec.Key.load(file_cert.name, xmlsec.KeyDataFormatCertPem, None)	y
+src/onelogin/saml2/utils.py	1245		x		OneLogin_Saml2_Constants.DSA_SHA1: xmlsec.TransformDsaSha1,	n
+src/onelogin/saml2/utils.py	1246		x		OneLogin_Saml2_Constants.RSA_SHA1: xmlsec.TransformRsaSha1,	y
+src/onelogin/saml2/utils.py	1247		x		OneLogin_Saml2_Constants.RSA_SHA256: xmlsec.TransformRsaSha256,	y
+src/onelogin/saml2/utils.py	1248		x		OneLogin_Saml2_Constants.RSA_SHA384: xmlsec.TransformRsaSha384,	y
+src/onelogin/saml2/utils.py	1249		x		OneLogin_Saml2_Constants.RSA_SHA512: xmlsec.TransformRsaSha512	y
+src/onelogin/saml2/utils.py	1251				sign_algorithm_transform = sign_algorithm_transform_map.get(algorithm, xmlsec.TransformRsaSha1)	y
+src/onelogin/saml2/utils.py	1253				dsig_ctx.verifyBinary(signed_query, sign_algorithm_transform, signature)	y
+tests/src/OneLogin/saml2_tests/auth_test.py	561		x		self.assertIn(OneLogin_Saml2_Constants.RSA_SHA256, parsed_query['SigAlg'])	n
+tests/src/OneLogin/saml2_tests/auth_test.py	632		x		self.assertIn(OneLogin_Saml2_Constants.RSA_SHA256, parsed_query['SigAlg'])	n
+tests/src/OneLogin/saml2_tests/auth_test.py	833		x		self.assertIn(OneLogin_Saml2_Constants.RSA_SHA256, parsed_query['SigAlg'])	n
+tests/src/OneLogin/saml2_tests/logout_request_test.py	489		x		'SigAlg': 'http://www.w3.org/2000/09/xmldsig#rsa-sha1',	n
+tests/src/OneLogin/saml2_tests/logout_request_test.py	541		x		request_data['get_data']['SigAlg'] = 'http://www.w3.org/2000/09/xmldsig#dsa-sha1'	n
+tests/src/OneLogin/saml2_tests/logout_request_test.py	574		x		'SigAlg': 'http://www.w3.org/2000/09/xmldsig#rsa-sha1',	n
+tests/src/OneLogin/saml2_tests/logout_request_test.py	594		x		'SigAlg': 'http://www.w3.org/2000/09/xmldsig#rsa-sha1',	n
+tests/src/OneLogin/saml2_tests/logout_request_test.py	603		x		self.assertEqual('Deprecated signature algorithm found: http://www.w3.org/2000/09/xmldsig#rsa-sha1', logout_request.get_error())	n
+tests/src/OneLogin/saml2_tests/logout_response_test.py	315		x		'SigAlg': 'http://www.w3.org/2000/09/xmldsig#rsa-sha1',	n
+tests/src/OneLogin/saml2_tests/logout_response_test.py	366		x		request_data['get_data']['SigAlg'] = 'http://www.w3.org/2000/09/xmldsig#dsa-sha1'	n
+tests/src/OneLogin/saml2_tests/logout_response_test.py	431		x		'SigAlg': 'http://www.w3.org/2000/09/xmldsig#rsa-sha1',	n
+tests/src/OneLogin/saml2_tests/logout_response_test.py	454		x		'SigAlg': 'http://www.w3.org/2000/09/xmldsig#rsa-sha1',	n
+tests/src/OneLogin/saml2_tests/logout_response_test.py	463		x		self.assertEqual('Deprecated signature algorithm found: http://www.w3.org/2000/09/xmldsig#rsa-sha1', logout_response.get_error())	n
+tests/src/OneLogin/saml2_tests/metadata_test.py	225		x		self.assertIn('<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>', signed_metadata)	n
+tests/src/OneLogin/saml2_tests/metadata_test.py	233		x		signed_metadata_2 = OneLogin_Saml2_Metadata.sign_metadata(metadata, key, cert, OneLogin_Saml2_Constants.RSA_SHA256, OneLogin_Saml2_Constants.SHA384)	n
+tests/src/OneLogin/saml2_tests/metadata_test.py	250		x		self.assertIn('<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>', signed_metadata_2)	n
+tests/src/OneLogin/saml2_tests/response_test.py	1006		x		self.assertEqual('Deprecated signature algorithm found: http://www.w3.org/2000/09/xmldsig#rsa-sha1', response.get_error())	n
+tests/src/OneLogin/saml2_tests/settings_test.py	255		x		key = "-----BEGIN RSA PRIVATE KEY-----\nMIICXgIBAAKBgQDivbhR7P516x/S3BqKxupQe0LONoliupiBOesCO3SHbDrl3+q9\nIbfnfmE04rNuMcPsIxB161TdDpIesLCn7c8aPHISKOtPlAeTZSnb8Q	n
+tests/src/OneLogin/saml2_tests/settings_test.py	309		x		key = "-----BEGIN RSA PRIVATE KEY-----\nMIICXgIBAAKBgQDivbhR7P516x/S3BqKxupQe0LONoliupiBOesCO3SHbDrl3+q9\nIbfnfmE04rNuMcPsIxB161TdDpIesLCn7c8aPHISKOtPlAeTZSnb8Q	n
+tests/src/OneLogin/saml2_tests/settings_test.py	531		x		self.assertIn('<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>', metadata)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	109		x		key = "-----BEGIN RSA PRIVATE KEY-----\nMIICXgIBAAKBgQDivbhR7P516x/S3BqKxupQe0LONoliupiBOesCO3SHbDrl3+q9\nIbfnfmE04rNuMcPsIxB161TdDpIesLCn7c8aPHISKOtPlAeTZSnb8Q	n
+tests/src/OneLogin/saml2_tests/utils_test.py	111		x		self.assertIn('-----BEGIN RSA PRIVATE KEY-----', formated_key)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	112		x		self.assertIn('-----END RSA PRIVATE KEY-----', formated_key)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	116		x		self.assertNotIn('-----BEGIN RSA PRIVATE KEY-----', formated_key)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	117		x		self.assertNotIn('-----END RSA PRIVATE KEY-----', formated_key)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	133		x		self.assertIn('-----BEGIN RSA PRIVATE KEY-----', formated_key_3)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	134		x		self.assertIn('-----END RSA PRIVATE KEY-----', formated_key_3)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	140		x		self.assertNotIn('-----BEGIN RSA PRIVATE KEY-----', formated_key_3)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	141		x		self.assertNotIn('-----END RSA PRIVATE KEY-----', formated_key_3)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	612		x		expected_name_id_enc = '<saml:EncryptedID><xenc:EncryptedData Type="http://www.w3.org/2001/04/xmlenc#Element" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xm	n
+tests/src/OneLogin/saml2_tests/utils_test.py	642		x		expected_name_id_enc = '<saml:EncryptedID><xenc:EncryptedData Type="http://www.w3.org/2001/04/xmlenc#Element" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xm	n
+tests/src/OneLogin/saml2_tests/utils_test.py	863		x		self.assertIn('<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>', xml_authn_signed)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	866		x		xml_authn_signed_2 = OneLogin_Saml2_Utils.add_sign(xml_authn, key, cert, False, OneLogin_Saml2_Constants.RSA_SHA256, OneLogin_Saml2_Constants.SHA384)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	870		x		self.assertIn('<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>', xml_authn_signed_2)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	872		x		xml_authn_signed_3 = OneLogin_Saml2_Utils.add_sign(xml_authn, key, cert, False, OneLogin_Saml2_Constants.RSA_SHA384, OneLogin_Saml2_Constants.SHA512)	n
+tests/src/OneLogin/saml2_tests/utils_test.py	876		x		self.assertIn('<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha384"/>', xml_authn_signed_3)	n

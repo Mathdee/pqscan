@@ -1,0 +1,495 @@
+{
+ "corpus": "bench/corpus",
+ "scannable_files": 19,
+ "labels": [
+  {
+   "path": "repo_clean/src/hashing.py",
+   "line": 3,
+   "end_line": 3,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_clean/src/hashing.py",
+   "line": 11,
+   "end_line": 11,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_clean/src/hashing.py",
+   "line": 23,
+   "end_line": 23,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_clean/src/hashing.py",
+   "line": 27,
+   "end_line": 27,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_clean/src/utils.js",
+   "line": 4,
+   "end_line": 4,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_clean/src/utils.js",
+   "line": 5,
+   "end_line": 5,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_clean/src/utils.js",
+   "line": 6,
+   "end_line": 6,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_js_api/src/auth.js",
+   "line": 4,
+   "end_line": 4,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/auth.js",
+   "line": 8,
+   "end_line": 8,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 5,
+   "end_line": 5,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 6,
+   "end_line": 6,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 7,
+   "end_line": 7,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 10,
+   "end_line": 12,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 16,
+   "end_line": 16,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 20,
+   "end_line": 20,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 26,
+   "end_line": 26,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 30,
+   "end_line": 30,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 34,
+   "end_line": 34,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 41,
+   "end_line": 41,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": true,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 45,
+   "end_line": 45,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": true,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/src/keys.js",
+   "line": 49,
+   "end_line": 49,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_js_api/test/keys.test.js",
+   "line": 4,
+   "end_line": 4,
+   "kind": "tp",
+   "severity": "low",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_js_api/vendor/sshlib/keys.js",
+   "line": 3,
+   "end_line": 3,
+   "kind": "tp",
+   "severity": "low",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 3,
+   "end_line": 3,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 10,
+   "end_line": 10,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 11,
+   "end_line": 11,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 12,
+   "end_line": 12,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 16,
+   "end_line": 16,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 22,
+   "end_line": 26,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 33,
+   "end_line": 33,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": [
+    31
+   ]
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 38,
+   "end_line": 38,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 39,
+   "end_line": 39,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/auth/keys.py",
+   "line": 44,
+   "end_line": 45,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": true,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/auth/legacy.py",
+   "line": 8,
+   "end_line": 8,
+   "kind": "tp",
+   "severity": "low",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/auth/tokens.py",
+   "line": 10,
+   "end_line": 10,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": [
+    6
+   ]
+  },
+  {
+   "path": "repo_py_auth/auth/tokens.py",
+   "line": 14,
+   "end_line": 14,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/examples/demo.py",
+   "line": 1,
+   "end_line": 1,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_auth/examples/demo.py",
+   "line": 5,
+   "end_line": 5,
+   "kind": "tp",
+   "severity": "low",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/examples/demo.py",
+   "line": 6,
+   "end_line": 6,
+   "kind": "tp",
+   "severity": "low",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_auth/tests/test_keys.py",
+   "line": 5,
+   "end_line": 5,
+   "kind": "tp",
+   "severity": "low",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/config/app.yaml",
+   "line": 2,
+   "end_line": 2,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/config/nginx.conf",
+   "line": 4,
+   "end_line": 4,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/config/nginx.conf",
+   "line": 5,
+   "end_line": 5,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_tls/config/pq_ready.conf",
+   "line": 1,
+   "end_line": 1,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_tls/tls/hashing.py",
+   "line": 16,
+   "end_line": 16,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_tls/tls/hashing.py",
+   "line": 19,
+   "end_line": 19,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_py_tls/tls/kex.py",
+   "line": 9,
+   "end_line": 9,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/kex.py",
+   "line": 14,
+   "end_line": 14,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/kex.py",
+   "line": 18,
+   "end_line": 18,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/kex.py",
+   "line": 22,
+   "end_line": 22,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/kex.py",
+   "line": 26,
+   "end_line": 26,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/pycrypto.py",
+   "line": 6,
+   "end_line": 6,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/pycrypto.py",
+   "line": 10,
+   "end_line": 10,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_py_tls/tls/pycrypto.py",
+   "line": 14,
+   "end_line": 14,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_ts_webcrypto/src/e2ee.ts",
+   "line": 1,
+   "end_line": 1,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_ts_webcrypto/src/e2ee.ts",
+   "line": 2,
+   "end_line": 2,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_ts_webcrypto/src/e2ee.ts",
+   "line": 7,
+   "end_line": 7,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_ts_webcrypto/src/e2ee.ts",
+   "line": 11,
+   "end_line": 20,
+   "kind": "tp",
+   "severity": "high",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_ts_webcrypto/src/e2ee.ts",
+   "line": 24,
+   "end_line": 24,
+   "kind": "decoy"
+  },
+  {
+   "path": "repo_ts_webcrypto/src/e2ee.ts",
+   "line": 32,
+   "end_line": 32,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": [
+    29
+   ]
+  },
+  {
+   "path": "repo_ts_webcrypto/src/jose.ts",
+   "line": 4,
+   "end_line": 4,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  },
+  {
+   "path": "repo_ts_webcrypto/src/jose.ts",
+   "line": 9,
+   "end_line": 9,
+   "kind": "tp",
+   "severity": "medium",
+   "hard": false,
+   "alt_lines": []
+  }
+ ]
+}

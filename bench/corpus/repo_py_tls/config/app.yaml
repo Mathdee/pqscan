@@ -1,0 +1,3 @@
+jwt:
+  algorithm: RS256  # @tp sev=medium
+  ttl: 900

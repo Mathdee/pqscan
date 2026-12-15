@@ -1,0 +1,76 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+msal/__main__.py	166		x		_JWK1 = """{"kty":"RSA", "n":"2tNr73xwcj6lH7bqRZrFzgSLj7OeLfbn8216uOMDHuaZ6TEUBDN8Uz0ve8jAlKsP9CQFCSVoSNovdE-fs7c15MxEGHjDcNKLWonznximj8pDGZQjVdfK-7mG6P6z-lgVcL	n
+msal/application.py	222		x		"ES256": bytes.fromhex("06082a8648ce3d030107"),	n
+msal/application.py	236		x		algorithms = {"secp256r1": "ES256", "secp384r1": "ES384",	n
+msal/application.py	452		x		A manually supplied ``thumbprint`` uses legacy SHA-1 for RSA	n
+msal/application.py	490		x		(ES256, ES384, and ES512 respectively). Other curves are rejected.	n
+msal/application.py	1090		x		from cryptography.hazmat.primitives.asymmetric import ec, rsa	n
+msal/application.py	1107		x		loaded_key, (ec.EllipticCurvePrivateKey, rsa.RSAPrivateKey)):	n
+msal/application.py	1156		x		"algorithm": "PS256", "sha256_thumbprint": sha256_thumbprint,	n
+msal/application.py	1162		x		"algorithm": "RS256", "sha1_thumbprint": sha1_thumbprint,	n
+msal/oauth2cli/assertion.py	86		x		"RS256", etc.. See https://pyjwt.readthedocs.io/en/latest/algorithms.html	n
+msal/oauth2cli/assertion.py	87		x		RSA and ECDSA algorithms require "pip install cryptography".	n
+sample/vault_jwt_sample.py	72		x		'alg': 'RS256',	n
+sample/vault_jwt_sample.py	98		x		config['cert'], '', 'RS256',	n
+setup.cfg	47		x		# PyJWT 1.7.1 converts ECDSA DER signatures to fixed-width JOSE signatures.	n
+tests/broker-test.py	34		x		_JWK1 = """{"kty":"RSA", "n":"2tNr73xwcj6lH7bqRZrFzgSLj7OeLfbn8216uOMDHuaZ6TEUBDN8Uz0ve8jAlKsP9CQFCSVoSNovdE-fs7c15MxEGHjDcNKLWonznximj8pDGZQjVdfK-7mG6P6z-lgVcL	n
+tests/test_application.py	44	x		x	key = ec.generate_private_key(ec.SECP256R1(), default_backend())	y
+tests/test_application.py	51	x			.sign(key, hashes.SHA256(), default_backend())	y
+tests/test_client.py	106		x	x	algorithm="RS256",	n
+tests/test_e2e.py	802		x		_JWK1 = """{"kty":"RSA", "n":"2tNr73xwcj6lH7bqRZrFzgSLj7OeLfbn8216uOMDHuaZ6TEUBDN8Uz0ve8jAlKsP9CQFCSVoSNovdE-fs7c15MxEGHjDcNKLWonznximj8pDGZQjVdfK-7mG6P6z-lgVcL	n
+tests/test_e2e.py	803		x		_JWK2 = """{"kty":"RSA", "n":"72u07mew8rw-ssw3tUs9clKstGO2lvD7ZNxJU7OPNKz5PGYx3gjkhUmtNah4I4FP0DuF1ogb_qSS5eD86w10Wb1ftjWcoY8zjNO9V3ph-Q2tMQWdDW5kLdeU3-EDzc0HQe	n
+tests/test_ec_certificate.py	16		x		from cryptography.hazmat.primitives.asymmetric import ec, rsa	n
+tests/test_ec_certificate.py	31		x		CURVES = ((ec.SECP256R1(), "ES256", 64),	n
+tests/test_ec_certificate.py	37	x		x	return ec.generate_private_key(curve, default_backend())	y
+tests/test_ec_certificate.py	40		x		def rsa_key():	n
+tests/test_ec_certificate.py	41	x	x	x	return rsa.generate_private_key(65537, 2048, default_backend())	y
+tests/test_ec_certificate.py	60	x			.sign(issuer_key, hashes.SHA256(), default_backend()))	y
+tests/test_ec_certificate.py	232		x		self.verify(assertion, cert, "ES256", 64, x5c=True)	n
+tests/test_ec_certificate.py	237		x		chain = certificate(rsa_key())	n
+tests/test_ec_certificate.py	241		x		self.verify(assertion, cert, "ES256", 64, x5c=True)	n
+tests/test_ec_certificate.py	249		x		self.verify(assertion, cert, "ES256", 64, x5c=True)	n
+tests/test_ec_certificate.py	251		x		def test_ec_leaf_signed_by_rsa_issuer_uses_ec_algorithm(self, unused_discovery):	n
+tests/test_ec_certificate.py	253		x		cert = certificate(key, rsa_key())	n
+tests/test_ec_certificate.py	256		x		self.verify(assertion, cert, "ES256", 64, x5c=True)	n
+tests/test_ec_certificate.py	258		x		def test_public_rsa_issued_leaf_fixtures_select_subject_keys(	n
+tests/test_ec_certificate.py	261		x		("ecdsa-p256-rsa-issued.cer", ec.EllipticCurvePublicKey),	n
+tests/test_ec_certificate.py	262		x		("rsa-3072-rsa-issued.cer", rsa.RSAPublicKey)):	n
+tests/test_ec_certificate.py	276		x		if filename.startswith("ecdsa"):	n
+tests/test_ec_certificate.py	277		x		self.assertEqual("ES256", _ec_assertion_algorithm(ec_key, cert))	n
+tests/test_ec_certificate.py	309		x		rsa_key()))},	n
+tests/test_ec_certificate.py	343		x		"public_certificate": pem_cert(cert) + pem_cert(certificate(rsa_key()))})	n
+tests/test_ec_certificate.py	344		x		self.verify(assertion, cert, "ES256", 64, x5c=True)	n
+tests/test_ec_certificate.py	347		x		def test_loaded_rsa_key_and_pem_sign_valid_assertions(self, unused_discovery):	n
+tests/test_ec_certificate.py	348		x		key = rsa_key()	n
+tests/test_ec_certificate.py	359		x		side_effect=AssertionError("signing should reuse the validated RSA key")):	n
+tests/test_ec_certificate.py	363	x	x	x	claims = jwt.decode(assertion, cert.public_key(), algorithms=["PS256"],	y
+tests/test_ec_certificate.py	368		x		def test_rsa_cert_with_ec_issuer_remains_ps256(self, unused_discovery):	n
+tests/test_ec_certificate.py	369		x		key = rsa_key()	n
+tests/test_ec_certificate.py	374		x		self.assertEqual("PS256", header["alg"])	n
+tests/test_ec_certificate.py	380		x		self.assertEqual("RS256", manual_header["alg"])	n
+tests/test_ec_certificate.py	383	x			self.assertEqual("client-id", jwt.decode(	y
+tests/test_ec_certificate.py	384		x	x	manual, cert.public_key(), algorithms=["RS256"], audience=DISCOVERY["token_endpoint"])["sub"])	n
+tests/test_ec_certificate.py	388		x		self.assertEqual("PS256", pfx_header["alg"])	n
+tests/test_ec_certificate.py	414		x		self.assertEqual("ES256", encode.call_args[1]["algorithm"])	n
+tests/test_ec_certificate_live.py	42		x		self.assertEqual("ES256", header["alg"])	n
+tests/test_ec_certificate_live.py	45	x	x	x	jwt.decode(assertion, cert.public_key(), algorithms=["ES256"],	y
+tests/test_mi.py	32		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+tests/test_mi.py	494	x	x	x	private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+tests/test_mi.py	512	x			.sign(private_key, hashes.SHA256())	y
+tests/test_mi.py	795	x	x	x	ca_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+tests/test_mi.py	811	x			.sign(ca_key, hashes.SHA256()))	y
+tests/test_mi.py	812	x	x	x	key = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+tests/test_mi.py	832	x			.sign(ca_key, hashes.SHA256()))	y
+tests/test_optional_thumbprint.py	8		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+tests/test_optional_thumbprint.py	19	x	x	x	test_private_key = rsa.generate_private_key(	y
+tests/test_optional_thumbprint.py	112		x		# Verify SHA-256 with PS256 algorithm is used	n
+tests/test_optional_thumbprint.py	115		x	x	expected_algorithm='PS256',	n
+tests/test_optional_thumbprint.py	138		x		# Verify SHA-1 with RS256 algorithm is used	n
+tests/test_optional_thumbprint.py	141		x	x	expected_algorithm='RS256',	n
+tests/test_optional_thumbprint.py	167		x	x	expected_algorithm='RS256',	n
+tests/test_optional_thumbprint.py	198		x		# ADFS should force SHA-1 with RS256 even though SHA-256 would be calculated	n
+tests/test_optional_thumbprint.py	201		x	x	expected_algorithm='RS256',	n
+msal/oauth2cli/assertion.py	124				str_or_bytes = jwt.encode(  # PyJWT 1 returns bytes, PyJWT 2 returns str	y
+sample/vault_jwt_sample.py	97				signed_digest = client.sign(config['vault_url'],	y
+tests/test_ec_certificate.py	127				payload = jwt.decode(	y
+tests/test_ec_certificate.py	210				renewed_claims = jwt.decode(	y

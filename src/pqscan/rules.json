@@ -1,0 +1,1071 @@
+{
+ "version": 1,
+ "notes": "Rules are data. 'fqn' matches an import-resolved dotted call name; 'chain_suffix' matches the raw textual call chain (for globals like crypto.subtle); 'method' matches the last segment only. 'arg'/'detail' are parameter specs {pos, name, prop}. 'variants' pick algorithm/usage from a string argument (first match wins).",
+ "rules": [
+  {
+   "id": "PY-CRYPTOGRAPHY-RSA-KEYGEN",
+   "language": "python",
+   "title": "RSA key generation (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key"
+   ],
+   "algorithm": "RSA",
+   "usage": "unknown",
+   "fix": "keygen",
+   "detail": {
+    "pos": 1,
+    "name": "key_size"
+   }
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-RSA-OAEP",
+   "language": "python",
+   "title": "RSA-OAEP encryption padding (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.padding.OAEP"
+   ],
+   "algorithm": "RSA",
+   "usage": "encryption",
+   "fix": "pke"
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-RSA-PSS",
+   "language": "python",
+   "title": "RSA-PSS signature padding (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.padding.PSS"
+   ],
+   "algorithm": "RSA",
+   "usage": "signature",
+   "fix": "sig",
+   "prefer_outer": [
+    "sign",
+    "verify"
+   ]
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-RSA-PKCS1V15",
+   "language": "python",
+   "title": "RSA PKCS#1 v1.5 padding (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15"
+   ],
+   "algorithm": "RSA",
+   "usage": "unknown",
+   "fix": "keygen",
+   "prefer_outer": [
+    "sign",
+    "verify"
+   ]
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-EC-KEYGEN",
+   "language": "python",
+   "title": "Elliptic-curve key generation (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key"
+   ],
+   "algorithm": "EC",
+   "usage": "unknown",
+   "fix": "keygen",
+   "detail": {
+    "pos": 0,
+    "name": "curve"
+   }
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-ECDSA",
+   "language": "python",
+   "title": "ECDSA signature (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.ec.ECDSA"
+   ],
+   "algorithm": "ECDSA",
+   "usage": "signature",
+   "fix": "sig",
+   "prefer_outer": [
+    "sign",
+    "verify"
+   ]
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-ECDH",
+   "language": "python",
+   "title": "ECDH key exchange (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.ec.ECDH"
+   ],
+   "algorithm": "ECDH",
+   "usage": "key_exchange",
+   "fix": "kex"
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-DH",
+   "language": "python",
+   "title": "Diffie-Hellman parameters (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.dh.generate_parameters"
+   ],
+   "algorithm": "DH",
+   "usage": "key_exchange",
+   "fix": "kex",
+   "detail": {
+    "pos": 1,
+    "name": "key_size"
+   }
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-DSA",
+   "language": "python",
+   "title": "DSA key or parameter generation (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key",
+    "cryptography.hazmat.primitives.asymmetric.dsa.generate_parameters"
+   ],
+   "algorithm": "DSA",
+   "usage": "signature",
+   "fix": "sig",
+   "detail": {
+    "pos": 0,
+    "name": "key_size"
+   }
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-X25519",
+   "language": "python",
+   "title": "X25519/X448 key generation (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate",
+    "cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate"
+   ],
+   "algorithm": "X25519/X448",
+   "usage": "key_exchange",
+   "fix": "kex"
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-EDDSA",
+   "language": "python",
+   "title": "Ed25519/Ed448 key generation (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate",
+    "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate"
+   ],
+   "algorithm": "EdDSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-PYCRYPTODOME-RSA-KEYGEN",
+   "language": "python",
+   "title": "RSA key generation (PyCryptodome)",
+   "fqn": [
+    "Crypto.PublicKey.RSA.generate",
+    "Cryptodome.PublicKey.RSA.generate"
+   ],
+   "algorithm": "RSA",
+   "usage": "unknown",
+   "fix": "keygen",
+   "detail": {
+    "pos": 0,
+    "name": "bits"
+   }
+  },
+  {
+   "id": "PY-PYCRYPTODOME-ECC-KEYGEN",
+   "language": "python",
+   "title": "ECC key generation (PyCryptodome)",
+   "fqn": [
+    "Crypto.PublicKey.ECC.generate",
+    "Cryptodome.PublicKey.ECC.generate"
+   ],
+   "algorithm": "EC",
+   "usage": "unknown",
+   "fix": "keygen",
+   "detail": {
+    "name": "curve"
+   }
+  },
+  {
+   "id": "PY-PYCRYPTODOME-RSA-OAEP",
+   "language": "python",
+   "title": "RSA-OAEP cipher (PyCryptodome)",
+   "fqn": [
+    "Crypto.Cipher.PKCS1_OAEP.new",
+    "Cryptodome.Cipher.PKCS1_OAEP.new"
+   ],
+   "algorithm": "RSA",
+   "usage": "encryption",
+   "fix": "pke"
+  },
+  {
+   "id": "PY-PYCRYPTODOME-RSA-SIG",
+   "language": "python",
+   "title": "RSA signature scheme (PyCryptodome)",
+   "fqn": [
+    "Crypto.Signature.pkcs1_15.new",
+    "Crypto.Signature.pss.new",
+    "Cryptodome.Signature.pkcs1_15.new",
+    "Cryptodome.Signature.pss.new"
+   ],
+   "algorithm": "RSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-PYCRYPTODOME-DSS",
+   "language": "python",
+   "title": "DSA/ECDSA signature (PyCryptodome DSS)",
+   "fqn": [
+    "Crypto.Signature.DSS.new",
+    "Cryptodome.Signature.DSS.new"
+   ],
+   "algorithm": "DSA/ECDSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-PYCRYPTODOME-ECDH",
+   "language": "python",
+   "title": "ECDH key agreement (PyCryptodome)",
+   "fqn": [
+    "Crypto.Protocol.DH.key_agreement",
+    "Cryptodome.Protocol.DH.key_agreement"
+   ],
+   "algorithm": "ECDH",
+   "usage": "key_exchange",
+   "fix": "kex"
+  },
+  {
+   "id": "PY-RSA-LIB-KEYGEN",
+   "language": "python",
+   "title": "RSA key generation (python-rsa)",
+   "fqn": [
+    "rsa.newkeys"
+   ],
+   "algorithm": "RSA",
+   "usage": "unknown",
+   "fix": "keygen",
+   "detail": {
+    "pos": 0,
+    "name": "nbits"
+   }
+  },
+  {
+   "id": "PY-RSA-LIB-ENCRYPT",
+   "language": "python",
+   "title": "RSA encryption (python-rsa)",
+   "fqn": [
+    "rsa.encrypt",
+    "rsa.decrypt"
+   ],
+   "algorithm": "RSA",
+   "usage": "encryption",
+   "fix": "pke"
+  },
+  {
+   "id": "PY-RSA-LIB-SIGN",
+   "language": "python",
+   "title": "RSA signature (python-rsa)",
+   "fqn": [
+    "rsa.sign",
+    "rsa.verify"
+   ],
+   "algorithm": "RSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-ECDSA-LIB-KEYGEN",
+   "language": "python",
+   "title": "ECDSA key generation (python-ecdsa)",
+   "fqn": [
+    "ecdsa.SigningKey.generate"
+   ],
+   "algorithm": "ECDSA",
+   "usage": "signature",
+   "fix": "sig",
+   "detail": {
+    "pos": 0,
+    "name": "curve"
+   }
+  },
+  {
+   "id": "PY-JWT-ENCODE",
+   "language": "python",
+   "title": "JWT signed with an asymmetric algorithm",
+   "fqn": [
+    "jwt.encode",
+    "jose.jwt.encode"
+   ],
+   "arg": {
+    "name": "algorithm"
+   },
+   "variants": [
+    {
+     "regex": "^(RS|PS)(256|384|512)$",
+     "algorithm": "RSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^ES(256|384|512|256K)$",
+     "algorithm": "ECDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^EdDSA$",
+     "algorithm": "EdDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    }
+   ]
+  },
+  {
+   "id": "PY-JWT-DECODE",
+   "language": "python",
+   "title": "JWT verified with an asymmetric algorithm",
+   "fqn": [
+    "jwt.decode",
+    "jose.jwt.decode"
+   ],
+   "arg": {
+    "name": "algorithms"
+   },
+   "variants": [
+    {
+     "regex": "^(RS|PS)(256|384|512)$",
+     "algorithm": "RSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^ES(256|384|512|256K)$",
+     "algorithm": "ECDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^EdDSA$",
+     "algorithm": "EdDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    }
+   ]
+  },
+  {
+   "id": "JS-NODE-KEYPAIR",
+   "language": "javascript",
+   "title": "Node crypto asymmetric key-pair generation",
+   "fqn": [
+    "crypto.generateKeyPair",
+    "crypto.generateKeyPairSync"
+   ],
+   "arg": {
+    "pos": 0
+   },
+   "detail": {
+    "name": [
+     "modulusLength",
+     "namedCurve"
+    ]
+   },
+   "variants": [
+    {
+     "regex": "^rsa-pss$",
+     "algorithm": "RSA-PSS",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "^rsa$",
+     "algorithm": "RSA",
+     "usage": "unknown",
+     "fix": "keygen"
+    },
+    {
+     "regex": "^ec$",
+     "algorithm": "EC",
+     "usage": "unknown",
+     "fix": "keygen"
+    },
+    {
+     "regex": "^dsa$",
+     "algorithm": "DSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "^(ed25519|ed448)$",
+     "algorithm": "EdDSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "^(x25519|x448)$",
+     "algorithm": "X25519/X448",
+     "usage": "key_exchange",
+     "fix": "kex"
+    },
+    {
+     "regex": "^dh$",
+     "algorithm": "DH",
+     "usage": "key_exchange",
+     "fix": "kex"
+    },
+    {
+     "regex": "^(ml-|slh-)",
+     "ignore": true
+    }
+   ],
+   "unresolved": {
+    "algorithm": "UNKNOWN-ASYMMETRIC",
+    "usage": "unknown",
+    "confidence": "low",
+    "fix": "keygen"
+   }
+  },
+  {
+   "id": "JS-NODE-ECDH",
+   "language": "javascript",
+   "title": "Node crypto ECDH",
+   "fqn": [
+    "crypto.createECDH"
+   ],
+   "algorithm": "ECDH",
+   "usage": "key_exchange",
+   "fix": "kex",
+   "detail": {
+    "pos": 0
+   }
+  },
+  {
+   "id": "JS-NODE-DH",
+   "language": "javascript",
+   "title": "Node crypto Diffie-Hellman",
+   "fqn": [
+    "crypto.createDiffieHellman",
+    "crypto.getDiffieHellman",
+    "crypto.createDiffieHellmanGroup",
+    "crypto.diffieHellman"
+   ],
+   "algorithm": "DH",
+   "usage": "key_exchange",
+   "fix": "kex",
+   "detail": {
+    "pos": 0
+   }
+  },
+  {
+   "id": "JS-NODE-RSA-ENCRYPT",
+   "language": "javascript",
+   "title": "Node crypto RSA public-key encryption",
+   "fqn": [
+    "crypto.publicEncrypt",
+    "crypto.privateDecrypt"
+   ],
+   "algorithm": "RSA",
+   "usage": "encryption",
+   "fix": "pke"
+  },
+  {
+   "id": "JS-NODE-RSA-LEGACY-SIG",
+   "language": "javascript",
+   "title": "Node crypto RSA private-key operation (legacy signing)",
+   "fqn": [
+    "crypto.privateEncrypt",
+    "crypto.publicDecrypt"
+   ],
+   "algorithm": "RSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "JS-NODE-SIGN",
+   "language": "javascript",
+   "title": "Node crypto Sign/Verify object",
+   "fqn": [
+    "crypto.createSign",
+    "crypto.createVerify"
+   ],
+   "arg": {
+    "pos": 0
+   },
+   "variants": [
+    {
+     "regex": "(?i)^rsa-",
+     "algorithm": "RSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^ecdsa",
+     "algorithm": "ECDSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^(dsa|dsa-)",
+     "algorithm": "DSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": ".*",
+     "algorithm": "UNKNOWN-ASYMMETRIC",
+     "usage": "signature",
+     "fix": "sig",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "JS-NODE-SIGN-ONESHOT",
+   "language": "javascript",
+   "title": "Node crypto one-shot sign/verify",
+   "fqn": [
+    "crypto.sign",
+    "crypto.verify"
+   ],
+   "algorithm": "UNKNOWN-ASYMMETRIC",
+   "usage": "signature",
+   "fix": "sig",
+   "confidence": "medium"
+  },
+  {
+   "id": "JS-JWT-SIGN",
+   "language": "javascript",
+   "title": "JWT signed with an asymmetric algorithm (jsonwebtoken)",
+   "fqn": [
+    "jsonwebtoken.sign",
+    "jsonwebtoken.verify"
+   ],
+   "arg": {
+    "name": [
+     "algorithm",
+     "algorithms"
+    ]
+   },
+   "variants": [
+    {
+     "regex": "^(RS|PS)(256|384|512)$",
+     "algorithm": "RSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^ES(256|384|512|256K)$",
+     "algorithm": "ECDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^EdDSA$",
+     "algorithm": "EdDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    }
+   ]
+  },
+  {
+   "id": "JS-JOSE-KEYPAIR",
+   "language": "javascript",
+   "title": "jose asymmetric key generation",
+   "fqn": [
+    "jose.generateKeyPair"
+   ],
+   "arg": {
+    "pos": 0
+   },
+   "variants": [
+    {
+     "regex": "^(RS|PS)(256|384|512)$",
+     "algorithm": "RSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^ES(256|384|512|256K)$",
+     "algorithm": "ECDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^EdDSA$",
+     "algorithm": "EdDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^RSA-OAEP",
+     "algorithm": "RSA",
+     "usage": "encryption",
+     "fix": "pke"
+    },
+    {
+     "regex": "^ECDH-ES",
+     "algorithm": "ECDH",
+     "usage": "key_exchange",
+     "fix": "kex"
+    }
+   ]
+  },
+  {
+   "id": "JS-JOSE-HEADER",
+   "language": "javascript",
+   "title": "jose JWT header with an asymmetric algorithm",
+   "method": [
+    "setProtectedHeader"
+   ],
+   "arg": {
+    "pos": 0,
+    "prop": "alg"
+   },
+   "confidence": "medium",
+   "variants": [
+    {
+     "regex": "^(RS|PS)(256|384|512)$",
+     "algorithm": "RSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^ES(256|384|512|256K)$",
+     "algorithm": "ECDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^EdDSA$",
+     "algorithm": "EdDSA (JWT)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^RSA-OAEP",
+     "algorithm": "RSA",
+     "usage": "encryption",
+     "fix": "pke"
+    },
+    {
+     "regex": "^ECDH-ES",
+     "algorithm": "ECDH",
+     "usage": "key_exchange",
+     "fix": "kex"
+    }
+   ]
+  },
+  {
+   "id": "JS-WEBCRYPTO-GENERATEKEY",
+   "language": "javascript",
+   "title": "WebCrypto asymmetric key generation",
+   "chain_suffix": [
+    "subtle.generateKey"
+   ],
+   "arg": {
+    "pos": 0,
+    "prop": "name"
+   },
+   "detail": {
+    "name": [
+     "modulusLength",
+     "namedCurve"
+    ]
+   },
+   "variants": [
+    {
+     "regex": "(?i)^RSA-OAEP$",
+     "algorithm": "RSA",
+     "usage": "encryption",
+     "fix": "pke"
+    },
+    {
+     "regex": "(?i)^(RSA-PSS|RSASSA-PKCS1-v1_5)$",
+     "algorithm": "RSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^ECDSA$",
+     "algorithm": "ECDSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^ECDH$",
+     "algorithm": "ECDH",
+     "usage": "key_exchange",
+     "fix": "kex"
+    },
+    {
+     "regex": "(?i)^Ed25519$",
+     "algorithm": "EdDSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^X25519$",
+     "algorithm": "X25519",
+     "usage": "key_exchange",
+     "fix": "kex"
+    }
+   ]
+  },
+  {
+   "id": "JS-WEBCRYPTO-USE",
+   "language": "javascript",
+   "title": "WebCrypto asymmetric operation",
+   "chain_suffix": [
+    "subtle.sign",
+    "subtle.encrypt",
+    "subtle.deriveBits",
+    "subtle.deriveKey"
+   ],
+   "arg": {
+    "pos": 0,
+    "prop": "name"
+   },
+   "variants": [
+    {
+     "regex": "(?i)^RSA-OAEP$",
+     "algorithm": "RSA",
+     "usage": "encryption",
+     "fix": "pke"
+    },
+    {
+     "regex": "(?i)^(RSA-PSS|RSASSA-PKCS1-v1_5)$",
+     "algorithm": "RSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^ECDSA$",
+     "algorithm": "ECDSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^ECDH$",
+     "algorithm": "ECDH",
+     "usage": "key_exchange",
+     "fix": "kex"
+    },
+    {
+     "regex": "(?i)^Ed25519$",
+     "algorithm": "EdDSA",
+     "usage": "signature",
+     "fix": "sig"
+    },
+    {
+     "regex": "(?i)^X25519$",
+     "algorithm": "X25519",
+     "usage": "key_exchange",
+     "fix": "kex"
+    }
+   ]
+  },
+  {
+   "id": "JS-FORGE-KEYGEN",
+   "language": "javascript",
+   "title": "node-forge asymmetric key generation",
+   "fqn": [
+    "node-forge.pki.rsa.generateKeyPair",
+    "node-forge.pki.ed25519.generateKeyPair"
+   ],
+   "algorithm": "RSA/EdDSA",
+   "usage": "unknown",
+   "fix": "keygen"
+  },
+  {
+   "id": "JS-NODE-RSA-LIB",
+   "language": "javascript",
+   "title": "RSA via the node-rsa package",
+   "fqn": [
+    "node-rsa"
+   ],
+   "algorithm": "RSA",
+   "usage": "unknown",
+   "fix": "keygen"
+  },
+  {
+   "id": "CFG-JWT-ALG",
+   "language": "config",
+   "title": "Asymmetric JWT algorithm in configuration",
+   "file_globs": [
+    "*.yml",
+    "*.yaml",
+    "*.json",
+    "*.toml",
+    "*.ini",
+    "*.cfg",
+    "*.env",
+    "*.properties",
+    "*.conf"
+   ],
+   "regex": "(?i)(?:^\\s*(?:-\\s*)?(?:export\\s+)?['\"]?|[{,]\\s*\")[\\w.\\-]*(?:alg|algorithm|algorithms)['\"]?\\s*[:=]\\s*\\[?\\s*['\"]?(?P<value>(?:RS|PS|ES)(?:256|384|512)|EdDSA)\\b",
+   "algorithm": "JWT asymmetric signature",
+   "usage": "signature",
+   "fix": "jwt",
+   "confidence": "medium"
+  },
+  {
+   "id": "CFG-TLS-ECDH-CURVE",
+   "language": "config",
+   "title": "TLS key exchange limited to classical curves",
+   "file_globs": [
+    "*.conf",
+    "*.cnf",
+    "*.cfg",
+    "*.ini",
+    "*.yml",
+    "*.yaml",
+    "*.toml"
+   ],
+   "regex": "^\\s*(?:ssl_ecdh_curve|ecdh_curve)\\s*[ :=]\\s*(?P<value>[^;#\\n]+)",
+   "unless": "(?i)mlkem|kyber",
+   "algorithm": "ECDH (TLS)",
+   "usage": "key_exchange",
+   "fix": "tls",
+   "confidence": "medium"
+  },
+  {
+   "id": "CFG-TLS-GROUPS",
+   "language": "config",
+   "title": "TLS groups list without a post-quantum hybrid",
+   "file_globs": [
+    "*.conf",
+    "*.cnf",
+    "*.cfg",
+    "*.ini",
+    "*.yml",
+    "*.yaml",
+    "*.toml"
+   ],
+   "regex": "^\\s*(?:curve_preferences|supported_groups|groups|curves)\\s*[:=]\\s*(?P<value>.*(?:x25519|secp256r1|prime256v1|secp384r1|P-256|P-384).*)$",
+   "unless": "(?i)mlkem|kyber",
+   "algorithm": "ECDH (TLS)",
+   "usage": "key_exchange",
+   "fix": "tls",
+   "confidence": "medium"
+  },
+  {
+   "id": "PY-CRYPTOGRAPHY-SIGN-OUTER",
+   "language": "python",
+   "title": "Asymmetric signature, key type set elsewhere (cryptography)",
+   "fqn": [
+    "cryptography.hazmat.primitives.hashes.SHA1",
+    "cryptography.hazmat.primitives.hashes.SHA224",
+    "cryptography.hazmat.primitives.hashes.SHA256",
+    "cryptography.hazmat.primitives.hashes.SHA384",
+    "cryptography.hazmat.primitives.hashes.SHA512",
+    "cryptography.hazmat.primitives.hashes.SHA3_256",
+    "cryptography.hazmat.primitives.hashes.SHA3_384",
+    "cryptography.hazmat.primitives.hashes.SHA3_512",
+    "cryptography.hazmat.primitives.asymmetric.utils.Prehashed"
+   ],
+   "anchor_outer": [
+    "sign",
+    "verify"
+   ],
+   "algorithm": "RSA/ECDSA",
+   "usage": "signature",
+   "fix": "sig",
+   "confidence": "low"
+  },
+  {
+   "id": "PY-PARAMIKO-RSAKEY",
+   "language": "python",
+   "title": "RSAKey key generation (paramiko)",
+   "fqn": [
+    "paramiko.RSAKey.generate"
+   ],
+   "algorithm": "RSA",
+   "usage": "unknown",
+   "fix": "keygen"
+  },
+  {
+   "id": "PY-PARAMIKO-ECDSAKEY",
+   "language": "python",
+   "title": "ECDSAKey key generation (paramiko)",
+   "fqn": [
+    "paramiko.ECDSAKey.generate"
+   ],
+   "algorithm": "ECDSA",
+   "usage": "unknown",
+   "fix": "keygen"
+  },
+  {
+   "id": "PY-PARAMIKO-DSSKEY",
+   "language": "python",
+   "title": "DSSKey key generation (paramiko)",
+   "fqn": [
+    "paramiko.DSSKey.generate"
+   ],
+   "algorithm": "DSA",
+   "usage": "unknown",
+   "fix": "keygen"
+  },
+  {
+   "id": "PY-PARAMIKO-ED25519KEY",
+   "language": "python",
+   "title": "Ed25519Key key generation (paramiko)",
+   "fqn": [
+    "paramiko.Ed25519Key.generate"
+   ],
+   "algorithm": "Ed25519",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-PARAMIKO-SIGN",
+   "language": "python",
+   "title": "SSH key signature (paramiko)",
+   "method": [
+    "sign_ssh_data",
+    "verify_ssh_sig"
+   ],
+   "algorithm": "SSH key signature (RSA/ECDSA/Ed25519)",
+   "usage": "signature",
+   "fix": "sig",
+   "confidence": "low"
+  },
+  {
+   "id": "PY-XMLSEC-DSIG",
+   "language": "python",
+   "title": "XML signature context (xmlsec)",
+   "algorithm": "XML-DSig (RSA/ECDSA)",
+   "usage": "signature",
+   "fix": "sig",
+   "confidence": "low",
+   "chain_suffix": [
+    "xmlsec.DSigCtx"
+   ]
+  },
+  {
+   "id": "PY-XMLSEC-RSA-SIG",
+   "language": "python",
+   "title": "RSA signature transform (xmlsec)",
+   "ref": true,
+   "algorithm": "RSA",
+   "usage": "signature",
+   "fix": "sig",
+   "chain_suffix": [
+    "xmlsec.TransformRsaSha1",
+    "xmlsec.TransformRsaSha224",
+    "xmlsec.TransformRsaSha256",
+    "xmlsec.TransformRsaSha384",
+    "xmlsec.TransformRsaSha512"
+   ]
+  },
+  {
+   "id": "PY-XMLSEC-RSA-ENC",
+   "language": "python",
+   "title": "RSA key transport transform (xmlsec)",
+   "ref": true,
+   "algorithm": "RSA",
+   "usage": "encryption",
+   "fix": "pke",
+   "chain_suffix": [
+    "xmlsec.TransformRsaOaep",
+    "xmlsec.TransformRsaPkcs1"
+   ]
+  },
+  {
+   "id": "PY-JOSEPY-RSA",
+   "language": "python",
+   "title": "RSA JWS algorithm (josepy)",
+   "ref": true,
+   "fqn": [
+    "josepy.RS256",
+    "josepy.RS384",
+    "josepy.RS512",
+    "josepy.PS256",
+    "josepy.PS384",
+    "josepy.PS512"
+   ],
+   "algorithm": "RSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-JOSEPY-EC",
+   "language": "python",
+   "title": "ECDSA JWS algorithm (josepy)",
+   "ref": true,
+   "fqn": [
+    "josepy.ES256",
+    "josepy.ES384",
+    "josepy.ES512"
+   ],
+   "algorithm": "ECDSA",
+   "usage": "signature",
+   "fix": "sig"
+  },
+  {
+   "id": "PY-DH-MODEXP",
+   "language": "python",
+   "title": "Hand-written Diffie-Hellman modular exponentiation",
+   "method": [
+    "pow"
+   ],
+   "arg_text": {
+    "0": "(^|\\.)(g|G|e|f|gen|generator|base|\\w*pub\\w*|peer\\w*)$",
+    "2": "(^|\\.)(p|P|prime|modulus|group_prime)$"
+   },
+   "file_regex": "(?i)diffie|\\bdh\\b|dh_|kex|key.?exchange|hashlib|cryptography|secrets|urandom",
+   "algorithm": "DH",
+   "usage": "key_exchange",
+   "fix": "kex",
+   "confidence": "low"
+  },
+  {
+   "id": "PY-JOSEPY-JWS-SIGN",
+   "language": "python",
+   "title": "JWS signature (josepy)",
+   "fqn": [
+    "josepy.JWS.sign"
+   ],
+   "algorithm": "JWS (RSA/ECDSA)",
+   "usage": "signature",
+   "fix": "jwt",
+   "confidence": "low"
+  },
+  {
+   "id": "JS-JWS-SIGN",
+   "language": "javascript",
+   "title": "JWS signature (jws package)",
+   "fqn": [
+    "jws.sign",
+    "jws.createSign"
+   ],
+   "arg": {
+    "pos": 0,
+    "prop": "header.alg"
+   },
+   "variants": [
+    {
+     "regex": "^(RS|PS)\\d+$",
+     "algorithm": "RSA (JWS)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^ES\\d+$",
+     "algorithm": "ECDSA (JWS)",
+     "usage": "signature",
+     "fix": "jwt"
+    },
+    {
+     "regex": "^(HS\\d+|none)$",
+     "ignore": true
+    }
+   ],
+   "unresolved": {
+    "algorithm": "JWS (algorithm not visible)",
+    "usage": "signature",
+    "fix": "jwt",
+    "confidence": "low"
+   }
+  }
+ ]
+}

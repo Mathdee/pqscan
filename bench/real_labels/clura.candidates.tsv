@@ -1,0 +1,23 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+client/app/docs/page.tsx	131		x		desc: "Standard RS256 JWTs verifiable with any JWT library.",	n
+client/app/docs/page.tsx	232		x		<p className="mb-2">Tokens are RS256-signed JWTs. Install dependencies:</p>	n
+client/app/docs/page.tsx	233		x		<CodeBlock lang="bash" code={`npm install jwks-rsa jsonwebtoken`} />	n
+client/app/docs/page.tsx	237		x		import jwksClient from "jwks-rsa"	n
+client/app/docs/page.tsx	251		x	x	algorithms: ["RS256"],	y
+client/app/docs/page.tsx	280		x		import jwksClient from "jwks-rsa"	n
+client/app/docs/page.tsx	297		x	x	algorithms: ["RS256"],	y
+client/app/docs/page.tsx	394		x		format: "RS256 JWT",	n
+client/app/docs/page.tsx	400		x		format: "RS256 JWT",	n
+client/app/docs/page.tsx	512		x		["GET /.well-known/jwks.json", "RSA public key for token verification"],	n
+client/app/docs/page.tsx	535		x		<SubHeading className="mt-8">2. Generate RSA key pair</SubHeading>	n
+client/app/docs/page.tsx	539			x	const { generateKeyPairSync } = require('crypto');	n
+client/app/docs/page.tsx	540		x	x	const { privateKey, publicKey } = generateKeyPairSync('rsa', {	y
+client/components/landing/Features.tsx	33		x		RS256-signed tokens verifiable with any JWT library — no proprietary SDK needed.	n
+client/components/landing/Features.tsx	125		x		Your infrastructure, your RSA keys, your data. No subscriptions, no black boxes.	n
+client/components/landing/Features.tsx	213		x		{ text: "✓  RSA key pair loaded", color: "text-emerald-400" },	n
+client/components/landing/Features.tsx	630		x		RS256 signed	n
+client/components/landing/Hero.tsx	58		x		Google, and receive RS256-signed JWTs no SDK, no vendor lock-in, your infra.	n
+server/src/app/global-auth/globalauth.controller.ts	47	x			jwt.sign(payload, JWT_PRIVATE_KEY!.replace(/\\n/g, "\n"), {	y
+server/src/app/global-auth/globalauth.controller.ts	48		x	x	algorithm: "RS256",	y
+server/src/app/well-known/jwks.controller.ts	15		x	x	keys: [{ kty: "RSA", use: "sig", alg: "RS256", kid: JWT_KEY_ID ?? "clura-1", n, e }],	y
+server/src/app/well-known/openid-configuration.controller.ts	17		x		id_token_signing_alg_values_supported: ["RS256"],	y

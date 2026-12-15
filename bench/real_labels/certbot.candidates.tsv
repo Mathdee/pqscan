@@ -1,0 +1,304 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+acme/examples/http01_example.py	33		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+acme/examples/http01_example.py	72	x	x	x	pkey = rsa.generate_private_key(public_exponent=65537, key_size=CERT_PKEY_BITS)	y
+acme/examples/http01_example.py	161	x	x	x	key=rsa.generate_private_key(public_exponent=65537,	y
+acme/src/acme/_internal/tests/challenges_test.py	16		x		KEY = jose.JWKRSA(key=test_util.load_rsa_private_key('rsa512_key.pem'))	y
+acme/src/acme/_internal/tests/challenges_test.py	305		x		(KEY, jose.RS256),	y
+acme/src/acme/_internal/tests/challenges_test.py	306		x		(JWKEC(key=test_util.load_ecdsa_private_key('ec_secp384r1_key.pem')), jose.ES384)])	y
+acme/src/acme/_internal/tests/challenges_test.py	318		x		jose.JWS.sign(payload=payload, alg=jose.RS256, key=KEY)	y
+acme/src/acme/_internal/tests/challenges_test.py	326				bad_validation = jose.JWS.sign(	y
+acme/src/acme/_internal/tests/challenges_test.py	329		x		alg=jose.RS256, key=KEY)	y
+acme/src/acme/_internal/tests/challenges_test.py	343		x		def test_validation_domain_name_ecdsa(self, msg: 'DNS'):	n
+acme/src/acme/_internal/tests/challenges_test.py	344		x		ec_key_secp384r1 = JWKEC(key=test_util.load_ecdsa_private_key('ec_secp384r1_key.pem'))	y
+acme/src/acme/_internal/tests/challenges_test.py	356				self.validation = jose.JWS.sign(	y
+acme/src/acme/_internal/tests/challenges_test.py	358		x		key=KEY, alg=jose.RS256)	y
+acme/src/acme/_internal/tests/client_test.py	688	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+acme/src/acme/_internal/tests/client_test.py	702				).sign(	y
+acme/src/acme/_internal/tests/client_test.py	729		x		key=KEY, alg=jose.RS256, verify_ssl=self.verify_ssl,	y
+acme/src/acme/_internal/tests/crypto_util_test.py	12		x		from cryptography.hazmat.primitives.asymmetric import rsa, x25519	n
+acme/src/acme/_internal/tests/crypto_util_test.py	120	x	x	x	self.privkey = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+acme/src/acme/_internal/tests/crypto_util_test.py	206	x	x	x	privkey = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+acme/src/acme/_internal/tests/crypto_util_test.py	264	x	x	x	privkey = x25519.X25519PrivateKey.generate()	y
+acme/src/acme/_internal/tests/jws_test.py	47				jws = JWS.sign(payload=b'foo', key=self.privkey,	y
+acme/src/acme/_internal/tests/jws_test.py	48		x		alg=jose.RS256, nonce=self.nonce,	y
+acme/src/acme/_internal/tests/jws_test.py	60				jws = JWS.sign(payload=b'foo', key=self.privkey,	y
+acme/src/acme/_internal/tests/jws_test.py	61		x		alg=jose.RS256, nonce=self.nonce,	y
+acme/src/acme/_internal/tests/messages_test.py	15		x		KEY = test_util.load_rsa_private_key('rsa512_key.pem')	y
+acme/src/acme/_internal/tests/test_util.py	48		x		def load_rsa_private_key(*names):	n
+acme/src/acme/_internal/tests/test_util.py	49		x		"""Load RSA private key."""	n
+acme/src/acme/_internal/tests/test_util.py	56		x		def load_ecdsa_private_key(*names):	n
+acme/src/acme/_internal/tests/test_util.py	57		x		"""Load ECDSA private key."""	n
+acme/src/acme/challenges.py	406		x		def gen_validation(self, account_key: jose.JWK, alg: jose.JWASignature = jose.RS256,	y
+acme/src/acme/challenges.py	417				return jose.JWS.sign(	y
+acme/src/acme/client.py	614		x		alg: jose.JWASignature = jose.RS256, verify_ssl: bool = True,	y
+acme/src/acme/client.py	661				return jws.JWS.sign(jobj, **cast(Mapping[str, Any], kwargs)).json_dumps(indent=2)	y
+acme/src/acme/crypto_util.py	133				csr = builder.sign(issuer_key, hashes.SHA256())	y
+acme/src/acme/crypto_util.py	297				return builder.sign(private_key, hashes.SHA256())	y
+acme/src/acme/jws.py	56				return super().sign(payload, key=key, alg=alg,	y
+certbot-ci/src/certbot_integration_tests/assets/sample-config/accounts/acme-staging.api.letsencrypt.org/directory/48d6b9e8d767eccf7e4d877d6ffa81e3/private_key.json	1		x		{"e": "AQAB", "d": "W410Wny96RO4qJ207KGQ3RSn0KAwqb93JBMHWU1yS9H3fN_2eCpFYdMLNFI9t1__nW1okeUioEfvMN_YW-G9krw97kVdZ63MfbeJCf35Onc8VZhAnk_3V8MtS26Of8ml0tTYhlQ65nuz	n
+certbot-ci/src/certbot_integration_tests/assets/sample-config/accounts/acme-staging.api.letsencrypt.org/directory/48d6b9e8d767eccf7e4d877d6ffa81e3/regr.json	1		x		{"body": {"agreement": "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf", "key": {"e": "AQAB", "kty": "RSA", "n": "xL5HzdhU_7P-_tphpRxpDSIL2L-a	n
+certbot-ci/src/certbot_integration_tests/assets/sample-config/options-ssl-apache.conf	7		x		SSLCipherSuite          ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-S	y
+certbot-ci/src/certbot_integration_tests/assets/sample-config/renewal/c.encryption-example.com.conf	14		x		key_type = ecdsa	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py	8		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py	39		x		def assert_rsa_key(key_path: str, key_size: Optional[int] = None) -> None:	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py	41		x		Asserts that the key at the given path is an RSA key.	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/assertions.py	43		x		:param int key_size: if provided, assert that the RSA key is of this size	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	30		x		from certbot_integration_tests.certbot_tests.assertions import assert_rsa_key	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	113		x		assert_saved_lineage_option(context.config_dir, certname, 'key_type', 'ecdsa')	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	448		x		context.certbot(['-d', certname, '--key-type', 'rsa', '--rsa-key-size', '4096'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	451		x		assert_rsa_key(key1, 4096)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	458		x		assert_rsa_key(key2, 4096)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	460		x		context.certbot(['renew', '--rsa-key-size', '2048'])	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	463		x		assert_rsa_key(key3, 2048)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	468		x		# create rsa 4096 key cert	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	473		x		'--key-type', 'rsa', '--rsa-key-size', '4096',	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	477		x		assert_rsa_key(key1, 4096)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	479		x		assert_saved_lineage_option(context.config_dir, certname, 'key_type', 'rsa')	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	486		x		assert_rsa_key(key2, 2048)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	706		x		context.certbot(['--domains', certname, '--key-type', 'ecdsa', '--elliptic-curve', 'secp256r1'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	737		x		'--key-type', 'ecdsa', '--elliptic-curve', 'secp256r1'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	762		x		def test_certonly_does_not_downgrade_ecdsa(context: IntegrationTestsContext) -> None:	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	803		x		'--key-type', 'ecdsa', '--elliptic-curve', 'secp521r1'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	821		x		context.certbot(['certonly', '-d', certname, '--reuse-key', '--new-key', '--key-type', 'rsa',	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	822		x		'--rsa-key-size', '4096', '--cert-name', certname])	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	826		x		assert_rsa_key(privkey4_path, 4096)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	830		x		context.certbot(['certonly', '-d', certname, '--key-type', 'rsa', '--reuse-key',	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	831		x		'--rsa-key-size', '2048'])	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	832		x		assert 'Unable to change the --rsa-key-size' in error.value.stderr	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	837		x		assert_rsa_key(privkey5_path, 2048)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	846		x		def test_ecdsa(context: IntegrationTestsContext) -> None:	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	847		x		"""Test issuance for ECDSA CSR based request (legacy supported mode)."""	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	854		x		[context.get_domain('ecdsa')],	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	856		x		key_type=misc.ECDSA_KEY_TYPE	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	871		x		"""Test default key type is ECDSA"""	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	881		x		def test_default_rsa_size(context: IntegrationTestsContext) -> None:	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	882		x		"""test that the RSA key size used when not specifying any is 2048"""	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	885		x		'--key-type', 'rsa', '--cert-name', certname, '-d', certname	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	888		x		assert_rsa_key(key1, 2048)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	897		x		def test_ecdsa_curves(context: IntegrationTestsContext, curve: str,	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	899		x		"""Test issuance for each supported ECDSA curve"""	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	903		x		'--key-type', 'ecdsa', '--elliptic-curve', curve,	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	912		x		# create ecdsa 256 key cert	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	917		x		'--key-type', 'ecdsa', '--elliptic-curve', 'secp256r1',	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	924		x		assert_saved_lineage_option(context.config_dir, certname, 'key_type', 'ecdsa')	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	926		x		# renew using 384 ecdsa key instead	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	945		x		'--key-type', 'rsa'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	949		x		'--key-type', 'rsa', '--cert-name', certname])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	951		x		assert_rsa_key(key4)	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	955		x		context.certbot(['renew', '--force-renewal', '--key-type', 'ecdsa'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1040		x		def test_revoke_ecdsa_cert_key(	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1046		x		'--key-type', 'ecdsa', '--elliptic-curve', curve,	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1065		x		def test_revoke_ecdsa_cert_key_delete(	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1071		x		'--key-type', 'ecdsa', '--elliptic-curve', curve,	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1255		x		def test_ancient_rsa_key_type_preserved(context: IntegrationTestsContext) -> None:	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1257		x		context.certbot(['certonly', '-d', certname, '--key-type', 'rsa'])	y
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1258		x		assert_saved_lineage_option(context.config_dir, certname, 'key_type', 'rsa')	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1260		x		# Remove `key_type = rsa` from the renewal config to emulate a <v1.25.0 Certbot certificate.	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1261		x		misc.rm_saved_lineage_option(context.config_dir, certname, 'rsa_type')	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1265		x		assert_saved_lineage_option(context.config_dir, certname, 'key_type', 'rsa')	n
+certbot-ci/src/certbot_integration_tests/certbot_tests/test_main.py	1267		x		assert_rsa_key(key2, 2048)	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	31		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	43		x		RSA_KEY_TYPE = 'rsa'	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	44		x		ECDSA_KEY_TYPE = 'ecdsa'	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	206		x		domains: Iterable[str], key_path: str, csr_path: str, key_type: str = RSA_KEY_TYPE	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	214		x		:param str key_type: type of the key (misc.RSA_KEY_TYPE or misc.ECDSA_KEY_TYPE)	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	216		x		key: Union[rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey]	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	217		x		if key_type == RSA_KEY_TYPE:	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	218	x	x	x	key = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+certbot-ci/src/certbot_integration_tests/utils/misc.py	219		x		elif key_type == ECDSA_KEY_TYPE:	n
+certbot-ci/src/certbot_integration_tests/utils/misc.py	220	x		x	key = ec.generate_private_key(ec.SECP384R1())	y
+certbot-ci/src/certbot_integration_tests/utils/pebble_ocsp_server.py	17		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey	n
+certbot-ci/src/certbot_integration_tests/utils/pebble_ocsp_server.py	77				).sign(issuer_key, hashes.SHA256())	y
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	77		x		#ssl_ciphers EECDH+ECDSA+AESGCM:EECDH+aRSA+AESGCM:EECDH+ECDSA+SHA384:EECDH+ECDSA+SHA256:EECDH+aRSA+SHA384:EECDH+aRSA+SHA256:EECDH+aRSA+RC4:EECDH:EDH+aRSA:RC4:!a	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	80		x		#ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	83		x		#ssl_ciphers !aNULL:!LOW:!MD5:!EXP:RC4:AES256:3DES:AES128:SEED:CAMELLIA;	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	89		x		#ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	93		x		#ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-SHA384:ECDHE-RSA-AES128-SHA256:ECDHE-RSA-RC4-SHA:ECDHE-RSA-AES256-SHA:DHE-	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	104		x		ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-D	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	107		x		#ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	110		x		#ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/guide-to-nginx-ssl-spdy-hsts/nginx.conf	113		x		#ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/iredmail/iredadmin.conf	10		x		ssl_ciphers ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv3:+EXP;	n
+certbot-compatibility-test/nginx/nginx-roundtrip-testdata/iredmail/nginx.conf	41		x		ssl_ciphers  ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP;	n
+certbot-compatibility-test/src/certbot_compatibility_test/util.py	21		x		KEY = test_util.load_rsa_private_key_pem(_KEY_BASE)	n
+certbot-compatibility-test/src/certbot_compatibility_test/util.py	22		x		JWK = jose.JWKRSA(key=test_util.load_jose_rsa_private_key_pem(_KEY_BASE))	n
+certbot-compatibility-test/src/certbot_compatibility_test/util.py	102				return builder.sign(private_key, hashes.SHA256())	y
+certbot-dns-google/src/certbot_dns_google/_internal/tests/testdata/discovery.json	173		x		"ecdsap256sha256",	n
+certbot-dns-google/src/certbot_dns_google/_internal/tests/testdata/discovery.json	174		x		"ecdsap384sha384",	n
+certbot-dns-google/src/certbot_dns_google/_internal/tests/testdata/discovery.json	276		x		"ecdsap256sha256",	n
+certbot-dns-google/src/certbot_dns_google/_internal/tests/testdata/discovery.json	277		x		"ecdsap384sha384",	n
+certbot/examples/cli.ini	11		x		key-type = ecdsa	n
+certbot/examples/cli.ini	14		x		# Use a 4096 bit RSA key instead of 2048	n
+certbot/examples/cli.ini	15		x		rsa-key-size = 4096	n
+certbot/src/certbot/_internal/cert_manager.py	286		x		if cert_private_key_type == 'RSA':	n
+certbot/src/certbot/_internal/cert_manager.py	287		x		size_value = str(cert.rsa_key_size)	n
+certbot/src/certbot/_internal/cert_manager.py	288		x		else: # ECDSA; matches logic in storage.py	n
+certbot/src/certbot/_internal/cli/__init__.py	317		x		["security", "certonly", "renew", "reconfigure"], "--rsa-key-size", type=int, metavar="N",	n
+certbot/src/certbot/_internal/cli/__init__.py	318		x		default=flag_default("rsa_key_size"), help=config_help("rsa_key_size"))	n
+certbot/src/certbot/_internal/cli/__init__.py	320		x		["security", "certonly", "renew", "reconfigure"], "--key-type", choices=['rsa', 'ecdsa'],	n
+certbot/src/certbot/_internal/client.py	14		x	x	from cryptography.hazmat.primitives.asymmetric.rsa import generate_private_key	n
+certbot/src/certbot/_internal/client.py	16		x		from josepy import ES256	n
+certbot/src/certbot/_internal/client.py	19		x		from josepy import RS256	n
+certbot/src/certbot/_internal/client.py	55		x		alg = RS256	y
+certbot/src/certbot/_internal/client.py	59		x		alg = ES256	n
+certbot/src/certbot/_internal/client.py	199	x	x	x	rsa_key = generate_private_key(	y
+certbot/src/certbot/_internal/client.py	201		x		key_size=config.rsa_key_size,	n
+certbot/src/certbot/_internal/client.py	203		x		key = jose.JWKRSA(key=jose.ComparableRSAKey(rsa_key))	n
+certbot/src/certbot/_internal/client.py	390		x		key_size = self.config.rsa_key_size	n
+certbot/src/certbot/_internal/client.py	396		x		if self.config.elliptic_curve and self.config.key_type == 'ecdsa':	n
+certbot/src/certbot/_internal/client.py	398		x		self.config.auth_chain_path = "./chain-ecdsa.pem"	n
+certbot/src/certbot/_internal/client.py	399		x		self.config.auth_cert_path = "./cert-ecdsa.pem"	n
+certbot/src/certbot/_internal/client.py	400		x		self.config.key_path = "./key-ecdsa.pem"	n
+certbot/src/certbot/_internal/client.py	401		x		elif self.config.rsa_key_size and self.config.key_type.lower() == 'rsa':	n
+certbot/src/certbot/_internal/client.py	402		x		key_size = self.config.rsa_key_size	n
+certbot/src/certbot/_internal/constants.py	63		x		rsa_key_size=2048,	n
+certbot/src/certbot/_internal/constants.py	65		x		key_type="ecdsa",	y
+certbot/src/certbot/_internal/ocsp.py	220		x		assert chosen_cert_hash # always present for RSA and ECDSA certificates.	n
+certbot/src/certbot/_internal/plugins/apache/tls_configs/current-options-ssl-apache.conf	11		x		SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20	y
+certbot/src/certbot/_internal/plugins/apache/tls_configs/no-mlkem-options-ssl-apache.conf	11		x		SSLOpenSSLConfCmd       Curves X25519:prime256v1:secp384r1	n
+certbot/src/certbot/_internal/plugins/apache/tls_configs/no-mlkem-options-ssl-apache.conf	12		x		SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20	y
+certbot/src/certbot/_internal/plugins/apache/tls_configs/old-options-ssl-apache.conf	15		x		SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20	y
+certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx-old.conf	17		x		ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:E	n
+certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx-tls12-only.conf	18		x		ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:E	n
+certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx-tls13-session-tix-on.conf	17		x		ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:E	n
+certbot/src/certbot/_internal/plugins/nginx/tls_configs/options-ssl-nginx.conf	14		x		ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:E	n
+certbot/src/certbot/_internal/renewal.py	19		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+certbot/src/certbot/_internal/renewal.py	56		x		INT_CONFIG_ITEMS = ["rsa_key_size", "http01_port"]	n
+certbot/src/certbot/_internal/renewal.py	132		x		# Prior to Certbot v1.25.0, the default value of key_type (rsa) was not persisted to the	n
+certbot/src/certbot/_internal/renewal.py	133		x		# renewal params. If the option is absent, it means the certificate was an RSA key.	n
+certbot/src/certbot/_internal/renewal.py	136		x		# key_type was changed to ECDSA. See https://github.com/certbot/certbot/issues/9635.	n
+certbot/src/certbot/_internal/renewal.py	137		x		renewalparams["key_type"] = renewalparams.get("key_type", "rsa")	n
+certbot/src/certbot/_internal/renewal.py	510		x		with key reuse (--key-type, --rsa-key-size, --elliptic-curve), unless	n
+certbot/src/certbot/_internal/renewal.py	530		x		# - It's an RSA key and --rsa-key-size is set and doesn't match	n
+certbot/src/certbot/_internal/renewal.py	531		x		# - It's an ECDSA key, the curves don't match, and it's not a case where we're	n
+certbot/src/certbot/_internal/renewal.py	536		x		("--rsa-key-size",	n
+certbot/src/certbot/_internal/renewal.py	537		x		lambda: kt == "rsa" and config.rsa_key_size != lineage.rsa_key_size),	n
+certbot/src/certbot/_internal/renewal.py	539		x		lambda: kt == "ecdsa" and lineage.elliptic_curve and \	n
+certbot/src/certbot/_internal/renewal.py	759		x		if isinstance(key, rsa.RSAPrivateKey):	n
+certbot/src/certbot/_internal/renewal.py	760		x		config.key_type = 'rsa'	y
+certbot/src/certbot/_internal/renewal.py	761		x		config.rsa_key_size = key.key_size	n
+certbot/src/certbot/_internal/renewal.py	763		x		config.key_type = 'ecdsa'	y
+certbot/src/certbot/_internal/storage.py	20		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey	n
+certbot/src/certbot/_internal/storage.py	152		x		# user executes a command to issue with `--key-type=rsa` instead, the old elliptic_curve value	n
+certbot/src/certbot/_internal/storage.py	312		x		# from RSA to ECDSA certificates by default.	n
+certbot/src/certbot/_internal/storage.py	1108		x		:returns: The type of algorithm for the private, RSA or ECDSA	n
+certbot/src/certbot/_internal/storage.py	1113		x		return "RSA"	n
+certbot/src/certbot/_internal/storage.py	1114		x		return "ECDSA"	n
+certbot/src/certbot/_internal/storage.py	1117		x		def rsa_key_size(self) -> Optional[int]:	n
+certbot/src/certbot/_internal/storage.py	1119		x		:returns: If the private key is an RSA key, its size.	n
+certbot/src/certbot/_internal/tests/cert_manager_test.py	224		x		cert.private_key_type = 'RSA'	n
+certbot/src/certbot/_internal/tests/cert_manager_test.py	225		x		cert.rsa_key_size = 2048	n
+certbot/src/certbot/_internal/tests/cert_manager_test.py	239		x		assert "Key Type: RSA (2048)" in out	n
+certbot/src/certbot/_internal/tests/cli_test.py	362		x		def test_user_set_rsa_key_size(self):	n
+certbot/src/certbot/_internal/tests/cli_test.py	363		x		key_size_option = 'rsa_key_size'	n
+certbot/src/certbot/_internal/tests/cli_test.py	365		x		config = self.parse('--rsa-key-size {0}'.format(key_size_value).split())	n
+certbot/src/certbot/_internal/tests/cli_test.py	383		x		def test_user_set_ecdsa_key_option(self):	n
+certbot/src/certbot/_internal/tests/client_test.py	66		x		self.config.rsa_key_size = 1024	n
+certbot/src/certbot/_internal/tests/client_test.py	376		x		key_size=self.config.rsa_key_size,	n
+certbot/src/certbot/_internal/tests/client_test.py	686		x		bits=self.config.rsa_key_size,	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	207		x		def test_rsa(self):  # pylint: disable=no-self-use	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	208		x		# RSA Key Type Test	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	215		x		# ECDSA Key Type Tests	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	220		x		make_key(elliptic_curve=name, key_type='ecdsa'),	y
+certbot/src/certbot/_internal/tests/crypto_util_test.py	229		x		# Try a bad key size for RSA and ECDSA	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	230		x		with pytest.raises(errors.Error, match='Unsupported RSA key length: 1024'):	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	231		x		make_key(bits=1024, key_type='rsa')	y
+certbot/src/certbot/_internal/tests/crypto_util_test.py	236		x		make_key(elliptic_curve="nothere", key_type='ecdsa')	y
+certbot/src/certbot/_internal/tests/crypto_util_test.py	243		x		match=re.escape('Invalid key_type specified: unf.  Use [rsa|ecdsa]')):	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	249		x		# PKCS#1 format will instead have text like "BEGIN RSA PRIVATE KEY" or "BEGIN EC PRIVATE	n
+certbot/src/certbot/_internal/tests/crypto_util_test.py	252		x		assert b"BEGIN PRIVATE KEY" in make_key(elliptic_curve='secp256r1', key_type='ecdsa')	y
+certbot/src/certbot/_internal/tests/main_test.py	104		x		config.key_type = "rsa"	y
+certbot/src/certbot/_internal/tests/main_test.py	105		x		cert.private_key_type = "rsa"	n
+certbot/src/certbot/_internal/tests/main_test.py	111		x		cert.private_key_type = "ecdsa"	n
+certbot/src/certbot/_internal/tests/main_test.py	115		x		assert config.key_type == "rsa"	n
+certbot/src/certbot/_internal/tests/main_test.py	123		x		assert config.key_type == "rsa"	n
+certbot/src/certbot/_internal/tests/main_test.py	128		x		assert config.key_type == "ecdsa"	n
+certbot/src/certbot/_internal/tests/main_test.py	131		x		config.key_type = "rsa"	y
+certbot/src/certbot/_internal/tests/main_test.py	139		x		assert config.key_type == "ecdsa"	n
+certbot/src/certbot/_internal/tests/main_test.py	580		x		key_type = rsa	n
+certbot/src/certbot/_internal/tests/main_test.py	747		x		key_type = ecdsa	n
+certbot/src/certbot/_internal/tests/main_test.py	1101		x		user_agent=ua, alg=jose.RS256)	y
+certbot/src/certbot/_internal/tests/main_test.py	1433		x		mock_lineage.private_key_type = 'ecdsa'	n
+certbot/src/certbot/_internal/tests/main_test.py	1669		x		'rsa_key_size': 'over 9000'}	n
+certbot/src/certbot/_internal/tests/ocsp_test.py	244		x		signature_algorithm_oid=x509.oid.SignatureAlgorithmOID.RSA_WITH_SHA1,	n
+certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/failing/missing-double-quote-1724.conf	9		x		SSLCipherSuite "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EECDH+ECDSA+SHA256 EECDH+aRS$	y
+certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143b.conf	14		x		SSLCipherSuite "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EECDH+ECDSA+SHA256 EECDH+aRSA+SHA384 EECDH+aRSA+SHA256 EECDH+aRSA+RC4 EECDH EDH +aRSA RC	y
+certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/ipv6-1143d.conf	14		x		SSLCipherSuite "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EECDH+ECDSA+SHA256 EECDH+aRSA+SHA384 EECDH+aRSA+SHA256 EECDH+aRSA+RC4 EECDH EDH +aRSA RC	y
+certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/missing-quote-1724.conf	9		x		SSLCipherSuite "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EECDH+ECDSA+SHA256 EECDH+aRS$	y
+certbot/src/certbot/_internal/tests/plugins/apache/apache-conf-files/passing/two-blocks-one-line-1693.conf	13		x		SSLCipherSuite "EECDH+ECDSA+AESGCM EECDH+aRSA+AESGCM EECDH+ECDSA+SHA384 EEC DH+ECDSA+SHA256 EECDH+aRSA+SHA384 EECDH+aRSA+SHA256 EECDH+aRSA+RC4 EECDH EDH+aRS A R	y
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/centos7_apache/apache/httpd/conf.d/ssl.conf	104		x		#   you've both a RSA and a DSA private key you can configure	n
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/centos7_apache/apache/httpd/conf.d/ssl.conf	105		x		#   both in parallel (to also allow the use of DSA ciphers, etc.)	n
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf	34		x		SSLCipherSuite ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE	y
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf	44		x		# kill -HUP will prompt again. Keep in mind that if you have both an RSA	n
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf	45		x		# and a DSA certificate you can configure both in parallel (to also allow	n
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf	46		x		# the use of DSA ciphers, etc.)	n
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf	51		x		# point at the key file. Keep in mind that if you've both a RSA and a DSA	n
+certbot/src/certbot/_internal/tests/plugins/apache/testdata/gentoo_apache/apache/apache2/vhosts.d/00_default_ssl_vhost.conf	53		x		# DSA ciphers, etc.)	n
+certbot/src/certbot/_internal/tests/renewal_test.py	28	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+certbot/src/certbot/_internal/tests/renewal_test.py	40				).sign(	y
+certbot/src/certbot/_internal/tests/renewal_test.py	113		x		self.config.key_type = 'ecdsa'	y
+certbot/src/certbot/_internal/tests/renewal_test.py	154		x		assert self.config.key_type == 'ecdsa'	n
+certbot/src/certbot/_internal/tests/renewal_test.py	167		x		self.config.key_type = "rsa"	y
+certbot/src/certbot/_internal/tests/renewal_test.py	168		x		self.config.rsa_key_size = 4096	n
+certbot/src/certbot/_internal/tests/renewal_test.py	217		x		assert lineage_config.key_type == 'rsa'	n
+certbot/src/certbot/_internal/tests/san_test.py	70	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+certbot/src/certbot/_internal/tests/san_test.py	81				).sign(key, hashes.SHA256())	y
+certbot/src/certbot/_internal/tests/san_test.py	89	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+certbot/src/certbot/_internal/tests/san_test.py	105				).sign(key, hashes.SHA256())	y
+certbot/src/certbot/_internal/tests/san_test.py	113	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+certbot/src/certbot/_internal/tests/san_test.py	126				).sign(key, hashes.SHA256())	y
+certbot/src/certbot/_internal/tests/san_test.py	134	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+certbot/src/certbot/_internal/tests/san_test.py	147				).sign(key, hashes.SHA256())	y
+certbot/src/certbot/_internal/tests/storage_test.py	40		x		self.values = {"server": "example.org", "key_type": "rsa"}	n
+certbot/src/certbot/_internal/tests/storage_test.py	62		x		self.values["rsa_key_size"] = 1337	n
+certbot/src/certbot/_internal/tests/storage_test.py	72		x		self.values["rsa_key_size"] = 2048	n
+certbot/src/certbot/_internal/tests/storage_test.py	102		x		'key_type': 'ecdsa',	n
+certbot/src/certbot/configuration.py	215		x		def rsa_key_size(self) -> int:	n
+certbot/src/certbot/configuration.py	216		x		"""Size of the RSA key."""	n
+certbot/src/certbot/configuration.py	217		x		return self.namespace.rsa_key_size	n
+certbot/src/certbot/configuration.py	219		x		@rsa_key_size.setter	n
+certbot/src/certbot/configuration.py	220		x		def rsa_key_size(self, ksize: int) -> None:	n
+certbot/src/certbot/configuration.py	221		x		"""Set the rsa_key_size property"""	n
+certbot/src/certbot/configuration.py	222		x		self._mark_runtime_override('rsa_key_size')	n
+certbot/src/certbot/configuration.py	223		x		self.namespace.rsa_key_size = ksize	n
+certbot/src/certbot/crypto_util.py	23		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+certbot/src/certbot/crypto_util.py	25		x		from cryptography.hazmat.primitives.asymmetric.ec import ECDSA	n
+certbot/src/certbot/crypto_util.py	28		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey	n
+certbot/src/certbot/crypto_util.py	46		x		def generate_key(key_size: int, key_dir: Optional[str], key_type: str = "rsa",	n
+certbot/src/certbot/crypto_util.py	56		x		:param int key_size: key size in bits if key size is rsa.	n
+certbot/src/certbot/crypto_util.py	58		x		:param str key_type: Key Type [rsa, ecdsa]	n
+certbot/src/certbot/crypto_util.py	59		x		:param str elliptic_curve: Name of the elliptic curve if key type is ecdsa.	n
+certbot/src/certbot/crypto_util.py	87		x		if key_type == 'rsa':	n
+certbot/src/certbot/crypto_util.py	88		x		logger.debug("Generating RSA key (%d bits): %s", key_size, key_path)	n
+certbot/src/certbot/crypto_util.py	90		x		logger.debug("Generating ECDSA key (%d bits): %s", key_size, key_path)	n
+certbot/src/certbot/crypto_util.py	233		x		def make_key(bits: int = 2048, key_type: str = "rsa",	n
+certbot/src/certbot/crypto_util.py	235		x		"""Generate PEM encoded RSA|EC key.	n
+certbot/src/certbot/crypto_util.py	237		x		:param int bits: Number of bits if key_type=rsa. At least 2048 for RSA.	n
+certbot/src/certbot/crypto_util.py	238		x		:param str key_type: The type of key to generate, but be rsa or ecdsa	n
+certbot/src/certbot/crypto_util.py	241		x		:returns: new RSA or ECDSA key in PEM form with specified number of bits	n
+certbot/src/certbot/crypto_util.py	242		x		or of type ec_curve when key_type ecdsa is used.	n
+certbot/src/certbot/crypto_util.py	246		x		key: Union[rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey]	n
+certbot/src/certbot/crypto_util.py	247		x		if key_type == 'rsa':	n
+certbot/src/certbot/crypto_util.py	249		x		raise errors.Error("Unsupported RSA key length: {}".format(bits))	n
+certbot/src/certbot/crypto_util.py	251	x	x	x	key = rsa.generate_private_key(public_exponent=65537, key_size=bits)	y
+certbot/src/certbot/crypto_util.py	252		x		elif key_type == 'ecdsa':	n
+certbot/src/certbot/crypto_util.py	254		x		raise errors.Error("When key_type == ecdsa, elliptic_curve must be set.")	n
+certbot/src/certbot/crypto_util.py	261	x		x	key = ec.generate_private_key(	y
+certbot/src/certbot/crypto_util.py	272		x		raise errors.Error("Invalid key_type specified: {}.  Use [rsa|ecdsa]".format(key_type))	n
+certbot/src/certbot/crypto_util.py	281		x		"""Is valid RSA private key?	n
+certbot/src/certbot/crypto_util.py	331		x		assert cert.signature_hash_algorithm # always present for RSA and ECDSA	n
+certbot/src/certbot/crypto_util.py	355				public_key.verify(	y
+certbot/src/certbot/crypto_util.py	356	x			signature, payload, PKCS1v15(), signature_hash_algorithm	n
+certbot/src/certbot/crypto_util.py	359				public_key.verify(	y
+certbot/src/certbot/crypto_util.py	360	x	x		signature, payload, ECDSA(signature_hash_algorithm)	n
+certbot/src/certbot/tests/acme_util.py	14		x		KEY = util.load_jose_rsa_private_key_pem('rsa512_key.pem')	n
+certbot/src/certbot/tests/testdata/sample-renewal-ancient.conf	46		x		rsa_key_size = 2048	n
+certbot/src/certbot/tests/testdata/sample-renewal-ec.conf	49		x		key_type = ecdsa	y
+certbot/src/certbot/tests/testdata/sample-renewal.conf	46		x		rsa_key_size = 2048	n
+certbot/src/certbot/tests/util.py	27		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey	n
+certbot/src/certbot/tests/util.py	117		x		def load_jose_rsa_private_key_pem(*names: str) -> jose.ComparableRSAKey:	n
+certbot/src/certbot/tests/util.py	118		x		"""Load RSA private key wrapped in jose.ComparableRSAKey"""	n
+certbot/src/certbot/tests/util.py	119		x		return jose.ComparableRSAKey(load_rsa_private_key_pem(*names))	n
+certbot/src/certbot/tests/util.py	122		x		def load_rsa_private_key_pem(*names: str) -> RSAPrivateKey:	n
+certbot/src/certbot/tests/util.py	123		x		"""Load RSA private key."""	n
+certbot/src/certbot/tests/util.py	140		x		:param bool ec: True if we generate the lineage with an ECDSA key	n

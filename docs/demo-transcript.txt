@@ -1,0 +1,21 @@
+> scan_repo(path='.')
+  HIGH    90 app/server.py:17       ECDH [key_exchange]
+         shared = private.exchange(ec.ECDH(), peer_public)
+  HIGH    85 app/server.py:24       RSA [encryption]
+         padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None),
+  MEDIUM  60 app/server.py:16       EC [unknown]
+         private = ec.generate_private_key(ec.SECP256R1())
+  MEDIUM  55 app/server.py:29       RSA (JWT) [signature]
+         return jwt.encode(claims, private_key, algorithm="RS256")
+  total 4  by severity {'high': 2, 'medium': 2, 'low': 0}
+
+> explain_finding('PQ-98f3b129')
+  The shared secret is derived with a classical key exchange. Shor's algorithm on a large quantum computer recovers the private value from the public one, so anyone who recorded the handshake can later recompute the session key and decrypt the traffic.
+  NIST IR 8547 sets the transition timeline: quantum-vulnerable public-key algorithms (RSA, ECDSA, ECDH, DH, DSA) are deprecated after 2030 and disallowed after 2035.
+
+> propose_fix('PQ-98f3b129')
+  Replace the classical key exchange with hybrid X25519 + ML-KEM-768 (FIPS 203). Hybrid keeps today's security if the new algorithm has a flaw, and adds quantum resistance.
+  verified template: True (python), standards: FIPS 203 (ML-KEM), draft-ietf-tls-ecdhe-mlkem (X25519MLKEM768) for TLS
+
+> generate_cbom(path='.')
+  CycloneDX 1.6 CBOM with 4 cryptographic-asset components (not written to disk)

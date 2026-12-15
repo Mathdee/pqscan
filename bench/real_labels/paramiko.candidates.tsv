@@ -1,0 +1,789 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+paramiko/__init__.py	70		x		from paramiko.ecdsakey import ECDSAKey	n
+paramiko/__init__.py	71		x		from paramiko.ed25519key import Ed25519Key	n
+paramiko/agent.py	45		x		SSH_AGENT_RSA_SHA2_256 = 2	n
+paramiko/agent.py	46		x		SSH_AGENT_RSA_SHA2_512 = 4	n
+paramiko/agent.py	53		x		"rsa-sha2-256": SSH_AGENT_RSA_SHA2_256,	n
+paramiko/agent.py	54		x		"rsa-sha2-512": SSH_AGENT_RSA_SHA2_512,	n
+paramiko/agent.py	461		x		# Prefer inner_key.asbytes, since that will differ for eg RSA-CERT	n
+paramiko/agent.py	490		x		# RSA-CERT 'keys' - those end up always degrading to ssh-rsa type	n
+paramiko/auth_handler.py	266		x		For RSA, this will be one of the SHA2 algorithms, depending on our	n
+paramiko/auth_handler.py	269		x		# Short-circuit for non-RSA keys	n
+paramiko/auth_handler.py	270		x		if "rsa" not in key_type:	n
+paramiko/auth_handler.py	279		x		# Only consider RSA algos from our list, lest we agree on another!	n
+paramiko/auth_handler.py	280		x		my_algos = [x for x in self.transport.preferred_pubkeys if "rsa" in x]	n
+paramiko/auth_handler.py	282		x		# Short-circuit negatively if user disabled all RSA algos (heh)	n
+paramiko/auth_handler.py	285		x		"An RSA key was specified, but no RSA pubkey algorithms are configured!"  # noqa	n
+paramiko/auth_handler.py	318		x		msg = f"Server did not send a server-sig-algs list; defaulting to first RSA algorithm in our list: {pubkey_algo}"  # noqa	n
+paramiko/auth_handler.py	352				sig = self.private_key.sign_ssh_data(blob, algorithm)	y
+paramiko/auth_handler.py	473		x		# fields but still ssh-rsa within the pubkey blob part?	n
+paramiko/auth_handler.py	474		x		# TODO: ok so this would be rsa-sha2-256 or w/e, if this field says	n
+paramiko/auth_handler.py	475		x		# ssh-rsa the request can get stuffed.	n
+paramiko/auth_handler.py	478		x		# "ssh-rsa" in its first field.	n
+paramiko/auth_handler.py	511				if not key.verify_ssh_sig(blob, sig):	y
+paramiko/auth_handler.py	714		x		# NOTE: key_type here may be just key type ("rsa-sha2-256") or may be	n
+paramiko/auth_handler.py	715		x		# the cert form if cert was loaded ("ssh-rsa-cert-v01@openssh.com")	n
+paramiko/auth_handler.py	733				m.add_string(key.sign_ssh_data(blob, algorithm))	y
+paramiko/client.py	258		x		existing such private key (so e.g. one has ``id_rsa`` and	n
+paramiko/client.py	259		x		``id_rsa-cert.pub``) the certificate will be loaded alongside	n
+paramiko/client.py	418		x		# TODO: keytype needs to turn into one of the rsa-sha2 keys if it's	n
+paramiko/client.py	428		x		if keytype == "ssh-rsa":	n
+paramiko/client.py	429		x		if "rsa-sha2-512" in sec_opts.key_types:	n
+paramiko/client.py	430		x		keytype = "rsa-sha2-512"	n
+paramiko/client.py	431		x		elif "rsa-sha2-256" in sec_opts.key_types:	n
+paramiko/client.py	432		x		keytype = "rsa-sha2-256"	n
+paramiko/client.py	451		x		# offering an ssh-rsa-via-sha2 key as "ssh-rsa" still, and the	n
+paramiko/client.py	453		x		# "ssh-rsa")	n
+paramiko/ecdsakey.py	20		x		ECDSA keys	n
+paramiko/ecdsakey.py	41		x		class _ECDSACurve:	n
+paramiko/ecdsakey.py	43		x		Represents a specific ECDSA Curve (nistp256, nistp384, etc).	n
+paramiko/ecdsakey.py	46		x		the proper hash function. Also grabs the proper curve from the 'ecdsa'	n
+paramiko/ecdsakey.py	55		x		self.key_format_identifier = "ecdsa-sha2-" + self.nist_name	n
+paramiko/ecdsakey.py	68		x		class _ECDSACurveSet:	n
+paramiko/ecdsakey.py	70		x		A collection to hold the ECDSA curves. Allows querying by oid and by key	n
+paramiko/ecdsakey.py	71		x		format identifier. The two ways in which ECDSAKey needs to be able to look	n
+paramiko/ecdsakey.py	75		x		def __init__(self, ecdsa_curves):	n
+paramiko/ecdsakey.py	76		x		self.ecdsa_curves = ecdsa_curves	n
+paramiko/ecdsakey.py	79		x		return [curve.key_format_identifier for curve in self.ecdsa_curves]	n
+paramiko/ecdsakey.py	82		x		for curve in self.ecdsa_curves:	n
+paramiko/ecdsakey.py	87		x		for curve in self.ecdsa_curves:	n
+paramiko/ecdsakey.py	92		x		for curve in self.ecdsa_curves:	n
+paramiko/ecdsakey.py	97		x		class ECDSAKey(PKey):	n
+paramiko/ecdsakey.py	99		x		Representation of an ECDSA key which can be used to sign and verify SSH2	n
+paramiko/ecdsakey.py	103		x		identity_suffix: ClassVar[str] = "ecdsa"	n
+paramiko/ecdsakey.py	105		x		_ECDSA_CURVES = _ECDSACurveSet(	n
+paramiko/ecdsakey.py	107		x		_ECDSACurve(ec.SECP256R1, "nistp256"),	y
+paramiko/ecdsakey.py	108		x		_ECDSACurve(ec.SECP384R1, "nistp384"),	y
+paramiko/ecdsakey.py	109		x		_ECDSACurve(ec.SECP521R1, "nistp521"),	y
+paramiko/ecdsakey.py	139		x		self.ecdsa_curve = self._ECDSA_CURVES.get_by_curve_class(c_class)	n
+paramiko/ecdsakey.py	141		x		# Must set ecdsa_curve first; subroutines called herein may need to	n
+paramiko/ecdsakey.py	146		x		# that into _ECDSACurveSet.get_by_key_format_identifier(), but it	n
+paramiko/ecdsakey.py	151		x		self.ecdsa_curve = self._ECDSA_CURVES.get_by_key_format_identifier(	n
+paramiko/ecdsakey.py	154		x		key_types = self._ECDSA_CURVES.get_key_format_identifier_list()	n
+paramiko/ecdsakey.py	162		x		if curvename != self.ecdsa_curve.nist_name:	n
+paramiko/ecdsakey.py	170		x		self.ecdsa_curve.curve_class(), pointinfo	n
+paramiko/ecdsakey.py	178		x		return cls._ECDSA_CURVES.get_key_format_identifier_list()	n
+paramiko/ecdsakey.py	188		x		m.add_string(self.ecdsa_curve.key_format_identifier)	n
+paramiko/ecdsakey.py	189		x		m.add_string(self.ecdsa_curve.nist_name)	n
+paramiko/ecdsakey.py	217		x		return self.ecdsa_curve.key_format_identifier	n
+paramiko/ecdsakey.py	220		x		return self.ecdsa_curve.key_length	n
+paramiko/ecdsakey.py	226	x	x	x	ecdsa = ec.ECDSA(self.ecdsa_curve.hash_object())	y
+paramiko/ecdsakey.py	227		x		sig = self.signing_key.sign(data, ecdsa)	y
+paramiko/ecdsakey.py	231		x		m.add_string(self.ecdsa_curve.key_format_identifier)	n
+paramiko/ecdsakey.py	236		x		if msg.get_text() != self.ecdsa_curve.key_format_identifier:	n
+paramiko/ecdsakey.py	243				self.verifying_key.verify(	y
+paramiko/ecdsakey.py	244	x	x	x	signature, data, ec.ECDSA(self.ecdsa_curve.hash_object())	y
+paramiko/ecdsakey.py	258		x		Generate a new private ECDSA key.  This factory function can be used to	n
+paramiko/ecdsakey.py	262		x		:returns: A new private key (`.ECDSAKey`) object	n
+paramiko/ecdsakey.py	265		x		curve = cls._ECDSA_CURVES.get_by_key_length(bits)	n
+paramiko/ecdsakey.py	270	x		x	private_key = ec.generate_private_key(curve, backend=default_backend())	y
+paramiko/ecdsakey.py	271		x		return ECDSAKey(vals=(private_key, private_key.public_key()))	n
+paramiko/ecdsakey.py	303		x		name = "ecdsa-sha2-" + curve_name	n
+paramiko/ecdsakey.py	304		x		curve = self._ECDSA_CURVES.get_by_key_format_identifier(name)	n
+paramiko/ecdsakey.py	320		x		self.ecdsa_curve = self._ECDSA_CURVES.get_by_curve_class(curve_class)	n
+paramiko/ed25519key.py	30		x		class Ed25519Key(PKey):	n
+paramiko/ed25519key.py	32		x		Representation of an `Ed25519 <https://ed25519.cr.yp.to/>`_ key.	n
+paramiko/ed25519key.py	35		x		Ed25519 key support was added to OpenSSH in version 6.5.	n
+paramiko/ed25519key.py	42		x		name = "ssh-ed25519"	n
+paramiko/ed25519key.py	43		x		identity_suffix: ClassVar[str] = "ed25519"	n
+paramiko/ed25519key.py	56		x		cert_type="ssh-ed25519-cert-v01@openssh.com",	n
+paramiko/ed25519key.py	75		x		# OpenSSH moves to it, but for now this is just for Ed25519 keys.	n
+paramiko/ed25519key.py	204				m.add_string(self._signing_key.sign(data).signature)	y
+paramiko/ed25519key.py	212				self._verifying_key.verify(data, msg.get_binary())	y
+paramiko/kex_curve25519.py	6		x		from cryptography.hazmat.primitives.asymmetric.x25519 import (	n
+paramiko/kex_curve25519.py	7		x		X25519PrivateKey,	n
+paramiko/kex_curve25519.py	8		x		X25519PublicKey,	n
+paramiko/kex_curve25519.py	16		x		_MSG_KEXECDH_INIT, _MSG_KEXECDH_REPLY = range(30, 32)	n
+paramiko/kex_curve25519.py	17		x		c_MSG_KEXECDH_INIT, c_MSG_KEXECDH_REPLY = [byte_chr(c) for c in range(30, 32)]	n
+paramiko/kex_curve25519.py	30	x	x	x	X25519PrivateKey.generate()	y
+paramiko/kex_curve25519.py	37				secret = self.key.exchange(peer_key)	y
+paramiko/kex_curve25519.py	45	x	x	x	self.key = X25519PrivateKey.generate()	y
+paramiko/kex_curve25519.py	47		x		self.transport._expect_packet(_MSG_KEXECDH_INIT)	n
+paramiko/kex_curve25519.py	51		x		m.add_byte(c_MSG_KEXECDH_INIT)	n
+paramiko/kex_curve25519.py	58		x		self.transport._expect_packet(_MSG_KEXECDH_REPLY)	n
+paramiko/kex_curve25519.py	61		x		if self.transport.server_mode and (ptype == _MSG_KEXECDH_INIT):	n
+paramiko/kex_curve25519.py	62		x		return self._parse_kexecdh_init(m)	n
+paramiko/kex_curve25519.py	63		x		elif not self.transport.server_mode and (ptype == _MSG_KEXECDH_REPLY):	n
+paramiko/kex_curve25519.py	64		x		return self._parse_kexecdh_reply(m)	n
+paramiko/kex_curve25519.py	69		x		def _parse_kexecdh_init(self, m):	n
+paramiko/kex_curve25519.py	71		x		peer_key = X25519PublicKey.from_public_bytes(peer_key_bytes)	n
+paramiko/kex_curve25519.py	92				sig = self.transport.get_server_key().sign_ssh_data(	y
+paramiko/kex_curve25519.py	97		x		m.add_byte(c_MSG_KEXECDH_REPLY)	n
+paramiko/kex_curve25519.py	104		x		def _parse_kexecdh_reply(self, m):	n
+paramiko/kex_curve25519.py	109		x		peer_key = X25519PublicKey.from_public_bytes(peer_key_bytes)	n
+paramiko/kex_ecdh_nist.py	2		x		Ephemeral Elliptic Curve Diffie-Hellman (ECDH) key exchange	n
+paramiko/kex_ecdh_nist.py	15		x		_MSG_KEXECDH_INIT, _MSG_KEXECDH_REPLY = range(30, 32)	n
+paramiko/kex_ecdh_nist.py	16		x		c_MSG_KEXECDH_INIT, c_MSG_KEXECDH_REPLY = [byte_chr(c) for c in range(30, 32)]	n
+paramiko/kex_ecdh_nist.py	21		x		name = "ecdh-sha2-nistp256"	n
+paramiko/kex_ecdh_nist.py	35		x		self.transport._expect_packet(_MSG_KEXECDH_INIT)	n
+paramiko/kex_ecdh_nist.py	38		x		m.add_byte(c_MSG_KEXECDH_INIT)	n
+paramiko/kex_ecdh_nist.py	47		x		self.transport._expect_packet(_MSG_KEXECDH_REPLY)	n
+paramiko/kex_ecdh_nist.py	50		x		if self.transport.server_mode and (ptype == _MSG_KEXECDH_INIT):	n
+paramiko/kex_ecdh_nist.py	51		x		return self._parse_kexecdh_init(m)	n
+paramiko/kex_ecdh_nist.py	52		x		elif not self.transport.server_mode and (ptype == _MSG_KEXECDH_REPLY):	n
+paramiko/kex_ecdh_nist.py	53		x		return self._parse_kexecdh_reply(m)	n
+paramiko/kex_ecdh_nist.py	55		x		"KexECDH asked to handle packet type {:d}".format(ptype)	n
+paramiko/kex_ecdh_nist.py	59	x		x	self.P = ec.generate_private_key(self.curve, default_backend())	y
+paramiko/kex_ecdh_nist.py	65		x		def _parse_kexecdh_init(self, m):	n
+paramiko/kex_ecdh_nist.py	71	x	x	x	K = self.P.exchange(ec.ECDH(), self.Q_C)	y
+paramiko/kex_ecdh_nist.py	93				sig = self.transport.get_server_key().sign_ssh_data(	y
+paramiko/kex_ecdh_nist.py	98		x		m.add_byte(c_MSG_KEXECDH_REPLY)	n
+paramiko/kex_ecdh_nist.py	110		x		def _parse_kexecdh_reply(self, m):	n
+paramiko/kex_ecdh_nist.py	117	x	x	x	K = self.P.exchange(ec.ECDH(), self.Q_S)	y
+paramiko/kex_ecdh_nist.py	143		x		name = "ecdh-sha2-nistp384"	n
+paramiko/kex_ecdh_nist.py	149		x		name = "ecdh-sha2-nistp521"	n
+paramiko/kex_gex.py	51		x		name = "diffie-hellman-group-exchange-sha256"	n
+paramiko/kex_gex.py	153				self.g, self.p = pack.get_modulus(minbits, preferredbits, maxbits)	y
+paramiko/kex_gex.py	177				self.g, self.p = pack.get_modulus(	y
+paramiko/kex_gex.py	199				self._generate_x()	y
+paramiko/kex_gex.py	201				self.e = pow(self.g, self.x, self.p)	y
+paramiko/kex_gex.py	212				self._generate_x()	y
+paramiko/kex_gex.py	213				self.f = pow(self.g, self.x, self.p)	y
+paramiko/kex_gex.py	214				K = pow(self.e, self.x, self.p)	y
+paramiko/kex_gex.py	239				sig = self.transport.get_server_key().sign_ssh_data(	y
+paramiko/kex_gex.py	257				K = pow(self.f, self.x, self.p)	y
+paramiko/kex_group14.py	21		x		Standard SSH key exchange ("kex" if you wanna sound cool).  Diffie-Hellman of	n
+paramiko/kex_group14.py	45		x		name = "diffie-hellman-group14-sha256"	n
+paramiko/kex_group14.py	55				self._generate_x()	y
+paramiko/kex_group14.py	58				self.f = pow(self.G, self.x, self.P)	y
+paramiko/kex_group14.py	62				self.e = pow(self.G, self.x, self.P)	y
+paramiko/kex_group14.py	103				K = pow(self.f, self.x, self.P)	y
+paramiko/kex_group14.py	126				K = pow(self.e, self.x, self.P)	y
+paramiko/kex_group14.py	144				sig = self.transport.get_server_key().sign_ssh_data(	y
+paramiko/kex_group16.py	20		x		Standard SSH key exchange ("kex" if you wanna sound cool).  Diffie-Hellman of	n
+paramiko/kex_group16.py	30		x		name = "diffie-hellman-group16-sha512"	n
+paramiko/kex_group16.py	35		x		name = "diffie-hellman-group16-sha512"	n
+paramiko/kex_mlkem.py	6		x		``mlkem768x25519-sha256``).	n
+paramiko/kex_mlkem.py	9		x		ECDH/X25519 key agreement; the final shared secret is the hash of the	n
+paramiko/kex_mlkem.py	20		x		from cryptography.hazmat.primitives.asymmetric.x25519 import (	n
+paramiko/kex_mlkem.py	21		x		X25519PrivateKey,	n
+paramiko/kex_mlkem.py	22		x		X25519PublicKey,	n
+paramiko/kex_mlkem.py	45		x		class KexMLKEM768X25519:	n
+paramiko/kex_mlkem.py	47		x		``mlkem768x25519-sha256`` hybrid key exchange.	n
+paramiko/kex_mlkem.py	49		x		Combines ML-KEM-768 (FIPS 203) with X25519. The shared secret is	n
+paramiko/kex_mlkem.py	51		x		``K_CL`` is the X25519 shared secret.	n
+paramiko/kex_mlkem.py	54		x		name = "mlkem768x25519-sha256"	n
+paramiko/kex_mlkem.py	56		x		# Fixed sizes from FIPS 203 (ML-KEM-768) and RFC 7748 (X25519).	n
+paramiko/kex_mlkem.py	59		x		_X25519_PUBKEY_BYTES = 32	n
+paramiko/kex_mlkem.py	60		x		_C_INIT_BYTES = _MLKEM_PUBKEY_BYTES + _X25519_PUBKEY_BYTES	n
+paramiko/kex_mlkem.py	61		x		_S_REPLY_BYTES = _MLKEM_CIPHERTEXT_BYTES + _X25519_PUBKEY_BYTES	n
+paramiko/kex_mlkem.py	67		x		# Our ephemeral X25519 private key (both roles).	n
+paramiko/kex_mlkem.py	68		x		self.x25519_key = None	n
+paramiko/kex_mlkem.py	76	x	x	x	X25519PrivateKey.generate()	y
+paramiko/kex_mlkem.py	84	x	x	x	self.x25519_key = X25519PrivateKey.generate()	y
+paramiko/kex_mlkem.py	91		x		+ self.x25519_key.public_key().public_bytes_raw()	n
+paramiko/kex_mlkem.py	110		x		def _x25519_exchange(self, peer_pub_bytes):	n
+paramiko/kex_mlkem.py	111		x		peer = X25519PublicKey.from_public_bytes(peer_pub_bytes)	n
+paramiko/kex_mlkem.py	112		x		secret = self.x25519_key.exchange(peer)	y
+paramiko/kex_mlkem.py	138		x		# X25519 with the client's ephemeral public value.	n
+paramiko/kex_mlkem.py	139		x		k_cl = self._x25519_exchange(c_pk1)	n
+paramiko/kex_mlkem.py	143		x		s_pk1 = self.x25519_key.public_key().public_bytes_raw()	n
+paramiko/kex_mlkem.py	164				sig = self.transport.get_server_key().sign_ssh_data(	y
+paramiko/kex_mlkem.py	193		x		k_cl = self._x25519_exchange(s_pk1)	n
+paramiko/kex_mlkem.py	198		x		+ self.x25519_key.public_key().public_bytes_raw()	n
+paramiko/packet.py	118		x		# AEAD (eg aes128-gcm/aes256-gcm) cipher use	n
+paramiko/pkey.py	40		x		from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey	n
+paramiko/pkey.py	41		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey	n
+paramiko/pkey.py	103		x		PrivateKey = Union[RSAPrivateKey, EllipticCurvePrivateKey, Ed25519PrivateKey]	n
+paramiko/pkey.py	149		x		BEGIN_TAG = re.compile(r"^-{5}BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-{5}\s*$")	n
+paramiko/pkey.py	150		x		END_TAG = re.compile(r"^-{5}END (RSA|EC|OPENSSH) PRIVATE KEY-{5}\s*$")	n
+paramiko/pkey.py	197		x		from paramiko import ECDSAKey, Ed25519Key, RSAKey	n
+paramiko/pkey.py	238		x		if isinstance(loaded, asymmetric.rsa.RSAPrivateKey):	n
+paramiko/pkey.py	240		x		elif isinstance(loaded, asymmetric.ed25519.Ed25519PrivateKey):	n
+paramiko/pkey.py	241		x		key_class = Ed25519Key	n
+paramiko/pkey.py	243		x		key_class = ECDSAKey	n
+paramiko/pkey.py	260		x		For example, ``PKey.from_type_string("ssh-ed25519", <public bytes>)``	n
+paramiko/pkey.py	261		x		will (if successful) return a new `.Ed25519Key`.	n
+paramiko/pkey.py	264		x		The key type, eg ``"ssh-ed25519"``.	n
+paramiko/pkey.py	292		x		implementation suffices; see `.ECDSAKey` for one example of an	n
+paramiko/pkey.py	362		x		example, ``"ssh-rsa"``).	n
+paramiko/pkey.py	381		x		# Nuke any eg ECDSA suffix, OpenSSH does basically this too.	n
+paramiko/pkey.py	577		x		``"RSA"`` (or etc), the tag used to mark the data block.	n
+paramiko/pkey.py	715		x		if cipher == b("aes256-cbc"):	n
+paramiko/pkey.py	717		x		elif cipher == b("aes256-ctr"):	n
+paramiko/pkey.py	876		x		it was (e.g. ECDSA.)	n
+paramiko/pkey.py	879		x		# but eg ECDSA is a 1:N mapping.	n
+paramiko/pkey.py	952		x		# {ssh-rsa, ssh-ecdsa, ssh-ed25519}, but should	n
+paramiko/pkey.py	972		x		:param str type_: Type indicator, eg ``ssh-rsa``.	n
+paramiko/rsakey.py	20		x		RSA keys.	n
+paramiko/rsakey.py	28		x		from cryptography.hazmat.primitives.asymmetric import padding, rsa	n
+paramiko/rsakey.py	37		x		Representation of an RSA key which can be used to sign and verify SSH2	n
+paramiko/rsakey.py	41		x		name = "ssh-rsa"	n
+paramiko/rsakey.py	42		x		identity_suffix: ClassVar[str] = "rsa"	n
+paramiko/rsakey.py	44		x		"rsa-sha2-256": hashes.SHA256,	n
+paramiko/rsakey.py	45		x		"rsa-sha2-256-cert-v01@openssh.com": hashes.SHA256,	n
+paramiko/rsakey.py	46		x		"rsa-sha2-512": hashes.SHA512,	n
+paramiko/rsakey.py	47		x		"rsa-sha2-512-cert-v01@openssh.com": hashes.SHA512,	n
+paramiko/rsakey.py	77		x		cert_type="ssh-rsa-cert-v01@openssh.com",	n
+paramiko/rsakey.py	79		x		self.key = rsa.RSAPublicNumbers(	n
+paramiko/rsakey.py	85		x		# NOTE: we no longer want to have ssh-rsa+SHA1 in HASHES but we still	n
+paramiko/rsakey.py	86		x		# need to advertise we can be used to read ssh-rsa keys (w/ assumption	n
+paramiko/rsakey.py	90		x		"ssh-rsa",	n
+paramiko/rsakey.py	91		x		"ssh-rsa-cert-v01@openssh.com",	n
+paramiko/rsakey.py	99		x		def private_key(self) -> Optional[rsa.RSAPrivateKey]:	n
+paramiko/rsakey.py	100		x		return self.key if isinstance(self.key, rsa.RSAPrivateKey) else None	n
+paramiko/rsakey.py	104		x		if isinstance(self.key, rsa.RSAPrivateKey):	n
+paramiko/rsakey.py	133		x		return isinstance(self.key, rsa.RSAPrivateKey)	n
+paramiko/rsakey.py	141		x		algorithm = "rsa-sha2-512"	y
+paramiko/rsakey.py	142				sig = self.key.sign(	y
+paramiko/rsakey.py	144	x		x	padding=padding.PKCS1v15(),	n
+paramiko/rsakey.py	160		x		if isinstance(key, rsa.RSAPrivateKey):	n
+paramiko/rsakey.py	171				key.verify(	y
+paramiko/rsakey.py	172	x		x	sign, data, padding.PKCS1v15(), self.HASHES[sig_algorithm]()	n
+paramiko/rsakey.py	182		x		Generate a new private RSA key.  This factory function can be used to	n
+paramiko/rsakey.py	189	x	x	x	key = rsa.generate_private_key(	y
+paramiko/rsakey.py	197		x		data = self._read_private_key_file("RSA", filename, password)	n
+paramiko/rsakey.py	201		x		data = self._read_private_key("RSA", file_obj, password)	n
+paramiko/rsakey.py	215		x		public_numbers = rsa.RSAPublicNumbers(e=e, n=n)	n
+paramiko/rsakey.py	216		x		key = rsa.RSAPrivateNumbers(	n
+paramiko/rsakey.py	227		x		assert isinstance(key, rsa.RSAPrivateKey)	n
+paramiko/transport.py	97		x		from paramiko.ecdsakey import ECDSAKey	n
+paramiko/transport.py	98		x		from paramiko.ed25519key import Ed25519Key	n
+paramiko/transport.py	100		x		from paramiko.kex_ecdh_nist import KexNistp256, KexNistp384, KexNistp521	n
+paramiko/transport.py	104		x		from paramiko.kex_mlkem import KexMLKEM768X25519	n
+paramiko/transport.py	179		x		"aes256-ctr",	n
+paramiko/transport.py	182		x		"aes256-cbc",	n
+paramiko/transport.py	185		x		"aes256-gcm@openssh.com",	n
+paramiko/transport.py	199		x		"ssh-ed25519",	n
+paramiko/transport.py	200		x		"ecdsa-sha2-nistp256",	n
+paramiko/transport.py	201		x		"ecdsa-sha2-nistp384",	n
+paramiko/transport.py	202		x		"ecdsa-sha2-nistp521",	n
+paramiko/transport.py	203		x		"rsa-sha2-512",	n
+paramiko/transport.py	204		x		"rsa-sha2-256",	n
+paramiko/transport.py	208		x		"ssh-ed25519",	n
+paramiko/transport.py	209		x		"ecdsa-sha2-nistp256",	n
+paramiko/transport.py	210		x		"ecdsa-sha2-nistp384",	n
+paramiko/transport.py	211		x		"ecdsa-sha2-nistp521",	n
+paramiko/transport.py	212		x		"rsa-sha2-512",	n
+paramiko/transport.py	213		x		"rsa-sha2-256",	n
+paramiko/transport.py	216		x		"ecdh-sha2-nistp256",	n
+paramiko/transport.py	217		x		"ecdh-sha2-nistp384",	n
+paramiko/transport.py	218		x		"ecdh-sha2-nistp521",	n
+paramiko/transport.py	219		x		"diffie-hellman-group16-sha512",	n
+paramiko/transport.py	220		x		"diffie-hellman-group-exchange-sha256",	n
+paramiko/transport.py	221		x		"diffie-hellman-group14-sha256",	n
+paramiko/transport.py	225		x		if KexMLKEM768X25519.is_available():	n
+paramiko/transport.py	226		x		_preferred_kex = ("mlkem768x25519-sha256",) + _preferred_kex	n
+paramiko/transport.py	242		x		"aes256-ctr": {	n
+paramiko/transport.py	260		x		"aes256-cbc": {	n
+paramiko/transport.py	279		x		"aes256-gcm@openssh.com": {	n
+paramiko/transport.py	301		x		# ssh-rsa in not-using-SHA1 contexts?	n
+paramiko/transport.py	304		x		# - Transport._verify_key - verification - do not want ssh-rsa	n
+paramiko/transport.py	307		x		# transport._preferred_keys), and since the latter doesn't want ssh-rsa	n
+paramiko/transport.py	311		x		# references this structure, so yup, do not want ssh-rsa	n
+paramiko/transport.py	312		x		"rsa-sha2-256": RSAKey,	n
+paramiko/transport.py	313		x		"rsa-sha2-256-cert-v01@openssh.com": RSAKey,	n
+paramiko/transport.py	314		x		"rsa-sha2-512": RSAKey,	n
+paramiko/transport.py	315		x		"rsa-sha2-512-cert-v01@openssh.com": RSAKey,	n
+paramiko/transport.py	316		x		"ecdsa-sha2-nistp256": ECDSAKey,	n
+paramiko/transport.py	317		x		"ecdsa-sha2-nistp256-cert-v01@openssh.com": ECDSAKey,	n
+paramiko/transport.py	318		x		"ecdsa-sha2-nistp384": ECDSAKey,	n
+paramiko/transport.py	319		x		"ecdsa-sha2-nistp384-cert-v01@openssh.com": ECDSAKey,	n
+paramiko/transport.py	320		x		"ecdsa-sha2-nistp521": ECDSAKey,	n
+paramiko/transport.py	321		x		"ecdsa-sha2-nistp521-cert-v01@openssh.com": ECDSAKey,	n
+paramiko/transport.py	322		x		"ssh-ed25519": Ed25519Key,	n
+paramiko/transport.py	323		x		"ssh-ed25519-cert-v01@openssh.com": Ed25519Key,	n
+paramiko/transport.py	327		x		"diffie-hellman-group-exchange-sha256": KexGexSHA256,	n
+paramiko/transport.py	328		x		"diffie-hellman-group14-sha256": KexGroup14SHA256,	n
+paramiko/transport.py	329		x		"diffie-hellman-group16-sha512": KexGroup16SHA512,	n
+paramiko/transport.py	330		x		"ecdh-sha2-nistp256": KexNistp256,	n
+paramiko/transport.py	331		x		"ecdh-sha2-nistp384": KexNistp384,	n
+paramiko/transport.py	332		x		"ecdh-sha2-nistp521": KexNistp521,	n
+paramiko/transport.py	336		x		if KexMLKEM768X25519.is_available():	n
+paramiko/transport.py	337		x		_kex_info["mlkem768x25519-sha256"] = KexMLKEM768X25519	n
+paramiko/transport.py	412		x		``diffie-hellman-group16-sha512`` key exchange (perhaps because	n
+paramiko/transport.py	415		x		["diffie-hellman-group16-sha512"]}``.	n
+paramiko/transport.py	791		x		# Handle SHA-2 extensions for RSA by ensuring that lookups into	n
+paramiko/transport.py	795		x		self.server_key_dict["rsa-sha2-256"] = key	n
+paramiko/transport.py	796		x		self.server_key_dict["rsa-sha2-512"] = key	n
+paramiko/transport.py	1322		x		"rsa-sha2-512",	n
+paramiko/transport.py	1323		x		"rsa-sha2-256",	n
+paramiko/transport.py	1858		x		# TODO: like, here, can a host offer "ssh-rsa" but request SHA2, or are	n
+paramiko/transport.py	1860				if not key.verify_ssh_sig(self.H, Message(sig)):	y
+paramiko/transport.py	1869		x		# Hybrid post-quantum kex methods (e.g. mlkem768x25519-sha256)	n
+paramiko/transport.py	2273		x		mp_required_prefix = "diffie-hellman-group-exchange-sha"	n
+tests/_util.py	19		x		Ed25519Key,	n
+tests/_util.py	91		x		paranoid_key = Ed25519Key.from_private_key_file(_support("ed25519.key"))	n
+tests/_util.py	237		x		``rsa.key``.	n
+tests/_util.py	287		x		hostkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/agent.py	8		x		SSH_AGENT_RSA_SHA2_256,	n
+tests/agent.py	9		x		SSH_AGENT_RSA_SHA2_512,	n
+tests/agent.py	103		x		(dict(algorithm="rsa-sha2-256"), SSH_AGENT_RSA_SHA2_256),	n
+tests/agent.py	104		x		(dict(algorithm="rsa-sha2-512"), SSH_AGENT_RSA_SHA2_512),	n
+tests/agent.py	109		x		dict(algorithm="rsa-sha2-256-cert-v01@openssh.com"),	n
+tests/agent.py	110		x		SSH_AGENT_RSA_SHA2_256,	n
+tests/agent.py	113		x		dict(algorithm="rsa-sha2-512-cert-v01@openssh.com"),	n
+tests/agent.py	114		x		SSH_AGENT_RSA_SHA2_512,	n
+tests/agent.py	143		x		inner_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/agent.py	149		x		inner_key.load_certificate(_support("rsa.key-cert.pub"))	n
+tests/agent.py	152				result = key.sign_ssh_data(b"data-to-sign", **sign_kwargs)	y
+tests/auth.py	20		x		Ed25519Key,	n
+tests/auth.py	83		x		key = Ed25519Key.from_private_key_file(_support("ed25519.key"))	n
+tests/auth.py	154		x		privkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/auth.py	160		x		pubkeys=["rsa-sha2-256", "rsa-sha2-512"]	n
+tests/auth.py	166		x		assert "no RSA pubkey algorithms" in str(err)	n
+tests/auth.py	169		x		privkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/auth.py	178		x		pubkeys=["rsa-sha2-256", "rsa-sha2-512"]	n
+tests/auth.py	187		x		disabled_algorithms=dict(pubkeys=["rsa-sha2-512"])	n
+tests/auth.py	196		x		assert tc._agreed_pubkey_algorithm == "rsa-sha2-256"	n
+tests/auth.py	199		x		privkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/auth.py	203		x		init=dict(disabled_algorithms=dict(pubkeys=["rsa-sha2-256"])),	n
+tests/auth.py	206		x		assert tc._agreed_pubkey_algorithm == "rsa-sha2-512"	n
+tests/auth.py	209		x		privkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/auth.py	213		x		init=dict(disabled_algorithms=dict(pubkeys=["rsa-sha2-512"])),	n
+tests/auth.py	216		x		assert tc._agreed_pubkey_algorithm == "rsa-sha2-256"	n
+tests/auth.py	293		x		pkey = PKey.from_path(_support("ed25519.key"))	n
+tests/auth.py	297		x		== "InMemoryPrivateKey(pkey=PKey(alg=ED25519, bits=256, fp=SHA256:J6VESFdD3xSChn8y9PzWzeF+1tl892mOy2TqkMLO4ow))"  # noqa	n
+tests/auth.py	301		x		real_key = PKey.from_path(_support("ed25519.key"))	n
+tests/auth.py	306		x		== "InMemoryPrivateKey(pkey=PKey(alg=ED25519, bits=256, fp=SHA256:J6VESFdD3xSChn8y9PzWzeF+1tl892mOy2TqkMLO4ow)) [agent]"  # noqa	n
+tests/conftest.py	14		x		ECDSAKey,	n
+tests/conftest.py	15		x		Ed25519Key,	n
+tests/conftest.py	86		x		host_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/conftest.py	124		x		"rsa",	n
+tests/conftest.py	125		x		"ssh-rsa",	n
+tests/conftest.py	131		x		"rsa",	n
+tests/conftest.py	132		x		"rsa-sha2-512",	n
+tests/conftest.py	138		x		"ed25519",	n
+tests/conftest.py	139		x		"ssh-ed25519",	n
+tests/conftest.py	140		x		Ed25519Key,	n
+tests/conftest.py	145		x		"ecdsa-256",	n
+tests/conftest.py	146		x		"ecdsa-sha2-nistp256",	n
+tests/conftest.py	147		x		ECDSAKey,	n
+tests/conftest.py	161		x		- ``short_type``: short identifier, eg ``rsa`` or ``ecdsa-256``	n
+tests/conftest.py	162		x		- ``full_type``: the "message style" key identifier, eg ``ssh-rsa``, or	n
+tests/conftest.py	163		x		``ecdsa-sha2-nistp256``.	n
+tests/pkey.py	9		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey	n
+tests/pkey.py	13		x		ECDSAKey,	n
+tests/pkey.py	14		x		Ed25519Key,	n
+tests/pkey.py	54		x		key = PKey.from_path(str(_support("rsa.key")))	n
+tests/pkey.py	60		x		mykey = Path(_support("rsa.key"))	n
+tests/pkey.py	90		x		key = PKey.from_path(_support("rsa.key"))	n
+tests/pkey.py	94		x		key.public_blob.key_type == "ssh-rsa-cert-v01@openssh.com"	n
+tests/pkey.py	98		x		_support("rsa.key-cert.pub")	n
+tests/pkey.py	102		x		key = PKey.from_path(_support("rsa.key-cert.pub"))	n
+tests/pkey.py	108		x		key.public_blob.key_type == "ssh-rsa-cert-v01@openssh.com"	n
+tests/pkey.py	112		x		_support("rsa.key-cert.pub")	n
+tests/pkey.py	118		x		key = PKey.from_path(_support("rsa-lonely.key"))	n
+tests/pkey.py	125		x		# no rsa-missing.key to load.	n
+tests/pkey.py	127		x		PKey.from_path(_support("rsa-missing.key-cert.pub"))	n
+tests/pkey.py	128		x		assert info.value.filename.endswith("rsa-missing.key")	n
+tests/pkey.py	131		x		def rsa_public_cert_blobs(self):	n
+tests/pkey.py	135		x		key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/pkey.py	138		x		msg = key.sign_ssh_data(data, "rsa-sha2-256")	y
+tests/pkey.py	140		x		assert "rsa-sha2-256" == msg.get_text()	n
+tests/pkey.py	144		x		key.load_certificate(_support("rsa.key-cert.pub"))	n
+tests/pkey.py	146		x		assert key.public_blob.key_type == "ssh-rsa-cert-v01@openssh.com"	n
+tests/pkey.py	147		x		assert key.public_blob.comment == "test_rsa.key.pub"	n
+tests/pkey.py	150		x		assert msg.get_text() == "ssh-rsa-cert-v01@openssh.com"	n
+tests/pkey.py	165		x		msg = key.sign_ssh_data(data, "rsa-sha2-256-cert-v01@openssh.com")	y
+tests/pkey.py	167		x		assert "rsa-sha2-256" == msg.get_text()	n
+tests/pkey.py	170				assert key.verify_ssh_sig(b"ice weasels", msg)  # our data verified	y
+tests/pkey.py	173		x		edkey = Ed25519Key.from_private_key_file(_support("ed25519.key"))	n
+tests/pkey.py	174		x		err = "PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-ed25519"  # noqa	n
+tests/pkey.py	176		x		edkey.load_certificate(_support("rsa.key-cert.pub"))	n
+tests/pkey.py	185		x		assert key.algorithm_name == "RSA"	n
+tests/pkey.py	186		x		elif isinstance(key, ECDSAKey):	n
+tests/pkey.py	187		x		assert key.algorithm_name == "ECDSA"	n
+tests/pkey.py	188		x		elif isinstance(key, Ed25519Key):	n
+tests/pkey.py	189		x		assert key.algorithm_name == "ED25519"	n
+tests/pkey.py	192		x		# algorithm_name is eg "RSA-CERT" - keys loaded directly from disk will	n
+tests/pkey.py	198		x		assert key.identity_suffix == "rsa"	n
+tests/pkey.py	199		x		assert key.identity_filename == "id_rsa"	n
+tests/pkey.py	200		x		elif isinstance(key, ECDSAKey):	n
+tests/pkey.py	201		x		assert key.identity_suffix == "ecdsa"	n
+tests/pkey.py	202		x		assert key.identity_filename == "id_ecdsa"	n
+tests/pkey.py	203		x		elif isinstance(key, Ed25519Key):	n
+tests/pkey.py	204		x		assert key.identity_suffix == "ed25519"	n
+tests/pkey.py	205		x		assert key.identity_filename == "id_ed25519"	n
+tests/pkey.py	231		x		def rsa_is_all_combos_of_cert_and_sha_type(self):	n
+tests/pkey.py	233		x		"rsa-sha2-256",	n
+tests/pkey.py	234		x		"rsa-sha2-256-cert-v01@openssh.com",	n
+tests/pkey.py	235		x		"rsa-sha2-512",	n
+tests/pkey.py	236		x		"rsa-sha2-512-cert-v01@openssh.com",	n
+tests/pkey.py	239		x		"ssh-rsa",	n
+tests/pkey.py	240		x		"ssh-rsa-cert-v01@openssh.com",	n
+tests/pkey.py	243		x		def ed25519_is_protocol_name(self):	n
+tests/pkey.py	244		x		assert Ed25519Key.identifiers() == ["ssh-ed25519"]	n
+tests/pkey.py	246		x		def ecdsa_is_all_curve_names(self):	n
+tests/pkey.py	247		x		assert ECDSAKey.identifiers() == [	n
+tests/pkey.py	248		x		"ecdsa-sha2-nistp256",	n
+tests/pkey.py	249		x		"ecdsa-sha2-nistp384",	n
+tests/pkey.py	250		x		"ecdsa-sha2-nistp521",	n
+tests/pkey.py	257		x		("rsa.key", RSAPrivateKey),	n
+tests/pkey.py	258		x		("ecdsa-256.key", EllipticCurvePrivateKey),	n
+tests/pkey.py	259		x		# TODO: Ed25519 after we sort it out	n
+tests/pkey.py	268		x		# TODO: Ed25519 after we sort its writing out	n
+tests/pkey.py	272		x		(RSAKey, dict(bits=4098), "RSA"),	n
+tests/pkey.py	273		x		(ECDSAKey, dict(bits=384), "EC"),	n
+tests/pkey.py	300		x		class Ed25519Key_:	n
+tests/pkey.py	307		x		Most PKey subclasses don't have this particular problem, Ed25519Key	n
+tests/pkey.py	314		x		Ed25519Key(file_obj=StringIO("ohai! I have lines. Technically."))	n
+tests/pkey.py	322		x		== "PKey(alg=ED25519, bits=256, fp=SHA256:UsIasxMWEd9VFEwjARWWtGJ08DgHp1eib3gSBLed54U)"  # noqa	n
+tests/test_client.py	41		x		from paramiko.ed25519key import Ed25519Key	n
+tests/test_client.py	50		x		"ssh-rsa": b"\x60\x73\x38\x44\xcb\x51\x86\x65\x7f\xde\xda\xa2\x2b\x5a\x57\xd5",  # noqa	n
+tests/test_client.py	51		x		"ecdsa-sha2-nistp256": b"\x25\x19\xeb\x55\xe6\xa1\x47\xff\x4f\x38\xd2\x75\x6f\xa5\xd5\x60",  # noqa	n
+tests/test_client.py	52		x		"ssh-ed25519": b'\xb3\xd5"\xaa\xf9u^\xe8\xcd\x0e\xea\x02\xb9)\xa2\x80',	n
+tests/test_client.py	128		x		host_key = paramiko.RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_client.py	173		x		keypath = _support("rsa.key")	n
+tests/test_client.py	176		x		keypath = _support("ecdsa-256.key")	n
+tests/test_client.py	177		x		host_key = paramiko.ECDSAKey.from_private_key_file(keypath)	n
+tests/test_client.py	203		x		# ssh-rsa, as it "comes from the key itself" per `man sshd`.	n
+tests/test_client.py	206		x		"ssh-rsa",	n
+tests/test_client.py	254		x		def test_client_rsa(self):	n
+tests/test_client.py	256		x		verify that SSHClient works with an RSA key.	n
+tests/test_client.py	258		x		self._test_connection(key_filename=_support("rsa.key"))	n
+tests/test_client.py	260		x		def test_client_ecdsa(self):	n
+tests/test_client.py	262		x		verify that SSHClient works with an ECDSA key.	n
+tests/test_client.py	264		x		self._test_connection(key_filename=_support("ecdsa-256.key"))	n
+tests/test_client.py	266		x		def test_client_ed25519(self):	n
+tests/test_client.py	267		x		self._test_connection(key_filename=_support("ed25519.key"))	n
+tests/test_client.py	276		x		"rsa": "ssh-rsa",	n
+tests/test_client.py	277		x		"ed25519": "ssh-ed25519",	n
+tests/test_client.py	278		x		"ecdsa": "ecdsa-sha2-nistp256",	n
+tests/test_client.py	285		x		["rsa", "ed25519"],	n
+tests/test_client.py	286		x		["ed25519"],	n
+tests/test_client.py	287		x		),  # Original test #3 (but s/DSA/Ed25519/)	n
+tests/test_client.py	289		x		["ed25519", "rsa"],	n
+tests/test_client.py	290		x		["ed25519"],	n
+tests/test_client.py	293		x		["ed25519", "rsa", "ecdsa-256"],	n
+tests/test_client.py	294		x		["ed25519"],	n
+tests/test_client.py	295		x		),  # Try ECDSA but fail	n
+tests/test_client.py	296		x		(["rsa", "ecdsa-256"], ["ecdsa"]),  # ECDSA success	n
+tests/test_client.py	320		x		key_filename=[_support("rsa.key")],	n
+tests/test_client.py	321		x		allowed_keys=["ecdsa-sha2-nistp256"],	n
+tests/test_client.py	329		x		for type_ in ("rsa", "ecdsa-256", "ed25519"):	n
+tests/test_client.py	337		x		# NOTE: a regular test_connection() w/ rsa.key would incidentally	n
+tests/test_client.py	343		x		for type_ in ("rsa", "ecdsa-256", "ed25519"):	n
+tests/test_client.py	351		x		# TODO: what it says on the tin: ~/.ssh/id_rsa tries to load	n
+tests/test_client.py	352		x		# ~/.ssh/id_rsa-cert.pub. Right now no other tests actually test that	n
+tests/test_client.py	362		x		key_file = _support("ecdsa-256.key")	n
+tests/test_client.py	363		x		public_host_key = paramiko.ECDSAKey.from_private_key_file(key_file)	n
+tests/test_client.py	385		x		host_key = paramiko.RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_client.py	397		x		client.get_host_keys().add(host_id, "ssh-rsa", public_host_key)	n
+tests/test_client.py	399		x		assert public_host_key == client.get_host_keys()[host_id]["ssh-rsa"]	n
+tests/test_client.py	488		x		host_key = paramiko.RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_client.py	495		x		"ssh-rsa",	n
+tests/test_client.py	516		x		key_filename=[_support("test_rsa_password.key")],	n
+tests/test_client.py	608		x		host_key = paramiko.ECDSAKey.generate()	n
+tests/test_client.py	617		x		self._client_host_key_good(paramiko.ECDSAKey, "ecdsa-256.key")	n
+tests/test_client.py	620		x		self._client_host_key_good(paramiko.RSAKey, "rsa.key")	n
+tests/test_client.py	685		x		password="pygmalion", disabled_algorithms={"keys": ["ed25519"]}	n
+tests/test_client.py	687		x		assert self.tc._transport.disabled_algorithms == {"keys": ["ed25519"]}	n
+tests/test_client.py	712		x		wrapped_key = Ed25519Key.from_private_key_file(_support("ed25519.key"))	n
+tests/test_client.py	717		x		self._test_connection(pkey=key, allowed_keys=["ssh-ed25519"])	n
+tests/test_client.py	740		x		key_filename=_support("test_rsa_password.key"),	n
+tests/test_client.py	749		x		key_filename=_support("test_rsa_password.key"),	n
+tests/test_client.py	760		x		key_filename=_support("test_rsa_password.key"),	n
+tests/test_config.py	85		x		"config": {"identityfile": ["~/.ssh/id_rsa"], "user": "robey"},	n
+tests/test_config.py	132		x		values, hostname=host, identityfile=[expanduser("~/.ssh/id_rsa")]	n
+tests/test_config.py	410		x		IdentityFile id_rsa	n
+tests/test_config.py	413		x		IdentityFile "test rsa key"	n
+tests/test_config.py	416		x		IdentityFile id_rsa	n
+tests/test_config.py	417		x		IdentityFile "test rsa key"	n
+tests/test_config.py	421		x		"param pam": {"hostname": "param pam", "identityfile": ["id_rsa"]},	n
+tests/test_config.py	422		x		"param": {"hostname": "param", "identityfile": ["id_rsa"]},	n
+tests/test_config.py	423		x		"pam": {"hostname": "pam", "identityfile": ["id_rsa"]},	n
+tests/test_config.py	424		x		"param2": {"hostname": "param2", "identityfile": ["test rsa key"]},	n
+tests/test_config.py	427		x		"identityfile": ["id_rsa", "test rsa key"],	n
+tests/test_config.py	431		x		"identityfile": ["id_rsa", "test rsa key"],	n
+tests/test_hostkeys.py	34		x		secure.example.com ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEA1PD6U2/TVxET6lkpKhOk5r\	n
+tests/test_hostkeys.py	37		x		broken.example.com ssh-rsa AAAA	n
+tests/test_hostkeys.py	38		x		happy.example.com ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEA8bP1ZA7DCZDB9J0s50l31M\	n
+tests/test_hostkeys.py	41		x		modern.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHEChAIxsh2hr8Q\	n
+tests/test_hostkeys.py	43		x		curvy.example.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlz\	n
+tests/test_hostkeys.py	49		x		secure.example.com\tssh-rsa\tAAAAB3NzaC1yc2EAAAABIwAAAIEA1PD6U2/TVxET6lkpKhOk5r\	n
+tests/test_hostkeys.py	52		x		happy.example.com\tssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEA8bP1ZA7DCZDB9J0s50l31M\	n
+tests/test_hostkeys.py	55		x		modern.example.com\tssh-ed25519\tAAAAC3NzaC1lZDI1NTE5AAAAIKHEChAIxsh2hr8Q\	n
+tests/test_hostkeys.py	57		x		curvy.example.com\tecdsa-sha2-nistp256\tAAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbml\	n
+tests/test_hostkeys.py	82		x		hostdict["secure.example.com"]["ssh-rsa"].get_fingerprint()	n
+tests/test_hostkeys.py	90		x		hostdict.add(hh, "ssh-rsa", key)	n
+tests/test_hostkeys.py	93		x		fp = hexlify(x["ssh-rsa"].get_fingerprint()).upper()	n
+tests/test_hostkeys.py	105		x		fp = hexlify(x["ssh-rsa"].get_fingerprint()).upper()	n
+tests/test_hostkeys.py	113		x		key_ed25519 = paramiko.Ed25519Key.from_private_key_file(	n
+tests/test_hostkeys.py	114		x		_support("ed25519.key")	n
+tests/test_hostkeys.py	117		x		"ssh-rsa": key,	n
+tests/test_hostkeys.py	118		x		"ssh-ed25519": key_ed25519,	n
+tests/test_hostkeys.py	121		x		hostdict["fake.example.com"]["ssh-rsa"] = key	n
+tests/test_hostkeys.py	128		x		hostdict["secure.example.com"]["ssh-rsa"].get_fingerprint()	n
+tests/test_hostkeys.py	132		x		hostdict["secure.example.com"]["ssh-ed25519"].get_fingerprint()	n
+tests/test_kex.py	34		x		from cryptography.hazmat.primitives.asymmetric import x25519	n
+tests/test_kex.py	36		x		x25519 = None	n
+tests/test_kex.py	43		x		from paramiko.kex_ecdh_nist import KexNistp256	n
+tests/test_kex.py	47		x		from paramiko.kex_mlkem import KexMLKEM768X25519	n
+tests/test_kex.py	142		x		static_x25519_key = x25519.X25519PrivateKey.from_private_bytes(	n
+tests/test_kex.py	147		x		mock_x25519 = Mock()	n
+tests/test_kex.py	148		x		mock_x25519.generate.return_value = static_x25519_key	n
+tests/test_kex.py	150		x		"paramiko.kex_curve25519.X25519PrivateKey", mock_x25519	n
+tests/test_kex.py	153		x		self.x25519_patcher = patcher	n
+tests/test_kex.py	158		x		if hasattr(self, "x25519_patcher"):	n
+tests/test_kex.py	159		x		self.x25519_patcher.stop()	n
+tests/test_kex.py	303		x		(paramiko.kex_ecdh_nist._MSG_KEXECDH_REPLY,), transport._expect	n
+tests/test_kex.py	315		x		kex.parse_next(paramiko.kex_ecdh_nist._MSG_KEXECDH_REPLY, msg)	n
+tests/test_kex.py	328		x		(paramiko.kex_ecdh_nist._MSG_KEXECDH_INIT,), transport._expect	n
+tests/test_kex.py	339		x		kex.parse_next(paramiko.kex_ecdh_nist._MSG_KEXECDH_INIT, msg)	n
+tests/test_kex.py	439		x		(paramiko.kex_curve25519._MSG_KEXECDH_REPLY,), transport._expect	n
+tests/test_kex.py	451		x		kex.parse_next(paramiko.kex_curve25519._MSG_KEXECDH_REPLY, msg)	n
+tests/test_kex.py	465		x		(paramiko.kex_curve25519._MSG_KEXECDH_INIT,), transport._expect	n
+tests/test_kex.py	476		x		kex.parse_next(paramiko.kex_curve25519._MSG_KEXECDH_INIT, msg)	n
+tests/test_kex.py	482		x		@pytest.mark.skipif("not KexMLKEM768X25519.is_available()")	n
+tests/test_kex.py	483		x		class MLKEM768X25519Test(unittest.TestCase):	n
+tests/test_kex.py	485		x		Tests for the ML-KEM-768 + X25519 hybrid post-quantum key exchange	n
+tests/test_kex.py	489		x		NAME = "mlkem768x25519-sha256"	n
+tests/test_kex.py	493		x		self.assertIs(Transport._kex_info[self.NAME], KexMLKEM768X25519)	n
+tests/test_kex.py	503		x		host_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_kex.py	539		x		kex = KexMLKEM768X25519(FakeTransport(server=True))	n
+tests/test_kex.py	544		x		kex = KexMLKEM768X25519(FakeTransport(server=False))	n
+tests/test_kex.py	554		x		1184,  # ML-KEM pubkey-sized but no X25519 half	n
+tests/test_kex.py	555		x		32,  # X25519-sized but no ML-KEM half	n
+tests/test_kex.py	575		x		1088,  # ciphertext-sized but no X25519 half	n
+tests/test_kex.py	576		x		32,  # X25519-sized but no ciphertext	n
+tests/test_pkey.py	34		x		from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateNumbers	n
+tests/test_pkey.py	37		x		ECDSAKey,	n
+tests/test_pkey.py	38		x		Ed25519Key,	n
+tests/test_pkey.py	50		x		PUB_RSA = "ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEA049W6geFpmsljTwfvI1UmKWWJPNFI74+vNKTk4dmzkQY2yAMs6FhlvhlI8ysU4oj71ZsRYMecHbBbxdN79+JRFVYTKaLqjwGENeTd+yv4q+V2PvZv	n
+tests/test_pkey.py	51		x		PUB_ECDSA_256 = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJSPZm3ZWkvk/Zx8WP+fZRZ5/NBBHnGQwR6uIC6XHGPDIHuWUzIjAwA0bzqkOUffEsbLe+u	n
+tests/test_pkey.py	52		x		PUB_ECDSA_384 = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBbGibQLW9AAZiGN2hEQxWYYoFaWKwN3PKSaDJSMqmIn1Z9sgRUuw8Y/w502OGvXL/wFk0i	n
+tests/test_pkey.py	53		x		PUB_ECDSA_521 = "ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBACaOaFLZGuxa5AW16qj6VLypFbLrEWrt9AZUloCMefxO8bNLjK/O5g0rAVasar1TnyHE9q	n
+tests/test_pkey.py	54		x		PUB_RSA_2K_OPENSSH = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDF+Dpr54DX0WdeTDpNAMdkCWEkl3OXtNgf58qlN1gX572OLBqLf0zT4bHstUEpU3piazph/rSWcUMuBoD46tZ6jiH7H9b9Pem2eY	n
+tests/test_pkey.py	55		x		RSA_2K_OPENSSH_P = 161773687847617758886803946572654778625119997081005961935077336594287351354258259920334554906235187683459069634729972458348855793639393524799	n
+tests/test_pkey.py	56		x		RSA_2K_OPENSSH_Q = 154483416325630619558401349033571772244816915504195060221073502923720741119664820208064202825686848103224453777955988437823797692957091438442	n
+tests/test_pkey.py	57		x		PUB_EC_384_OPENSSH = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBIch5LXTq/L/TWsTGG6dIktxD8DIMh7EfvoRmWsks6CuNDTvFvbQNtY4QO1mn5OXeg	n
+tests/test_pkey.py	59		x		FINGER_RSA = "1024 60:73:38:44:cb:51:86:65:7f:de:da:a2:2b:5a:57:d5"	n
+tests/test_pkey.py	60		x		FINGER_ECDSA_256 = "256 25:19:eb:55:e6:a1:47:ff:4f:38:d2:75:6f:a5:d5:60"	n
+tests/test_pkey.py	61		x		FINGER_ECDSA_384 = "384 c1:8d:a0:59:09:47:41:8e:a8:a6:07:01:29:23:b4:65"	n
+tests/test_pkey.py	62		x		FINGER_ECDSA_521 = "521 44:58:22:52:12:33:16:0e:ce:0e:be:2c:7c:7e:cc:1e"	n
+tests/test_pkey.py	63		x		SIGNED_RSA = "20:d7:8a:31:21:cb:f7:92:12:f2:a4:89:37:f5:78:af:e6:16:b6:25:b9:97:3d:a2:cd:5f:ca:20:21:73:4c:ad:34:73:8f:20:77:28:e2:94:15:08:d8:91:40:7a:85:83:bf	n
+tests/test_pkey.py	64		x		SIGNED_RSA_256 = "cc:6:60:e0:0:2c:ac:9e:26:bc:d5:68:64:3f:9f:a7:e5:aa:41:eb:88:4a:25:5:9c:93:84:66:ef:ef:60:f4:34:fb:f4:c8:3d:55:33:6a:77:bd:b2:ee:83:f:71:27:41	n
+tests/test_pkey.py	65		x		SIGNED_RSA_512 = "87:46:8b:75:92:33:78:a0:22:35:32:39:23:c6:ab:e1:6:92:ad:bc:7f:6e:ab:19:32:e4:78:b2:2c:8f:1d:c:65:da:fc:a5:7:ca:b6:55:55:31:83:b1:a0:af:d1:95:c	n
+tests/test_pkey.py	66		x		FINGER_RSA_2K_OPENSSH = "2048 68:d1:72:01:bf:c0:0c:66:97:78:df:ce:75:74:46:d6"	n
+tests/test_pkey.py	69		x		RSA_PRIVATE_OUT = """\	n
+tests/test_pkey.py	70		x		-----BEGIN RSA PRIVATE KEY-----	n
+tests/test_pkey.py	84		x		-----END RSA PRIVATE KEY-----	n
+tests/test_pkey.py	87		x		ECDSA_PRIVATE_OUT_256 = """\	n
+tests/test_pkey.py	95		x		ECDSA_PRIVATE_OUT_384 = """\	n
+tests/test_pkey.py	104		x		ECDSA_PRIVATE_OUT_521 = """\	n
+tests/test_pkey.py	116		x		TEST_KEY_BYTESTR = "\x00\x00\x00\x07ssh-rsa\x00\x00\x00\x01#\x00\x00\x00\x00ӏV\x07k%<\x1fT$E#>ғfD\x18 \x0cae#̬S#VlE\x1epvo\x17M߉DUXL<\x06\x10דw\u2bd5ٿw˟0)#y{\x1	n
+tests/test_pkey.py	126		x		fh.readline()[:-1], "-----BEGIN RSA PRIVATE KEY-----"	n
+tests/test_pkey.py	136		x		def test_load_rsa(self):	n
+tests/test_pkey.py	137		x		key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_pkey.py	138		x		self.assertEqual("ssh-rsa", key.get_name())	n
+tests/test_pkey.py	139		x		exp_rsa = b(FINGER_RSA.split()[1].replace(":", ""))	n
+tests/test_pkey.py	140		x		my_rsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	141		x		self.assertEqual(exp_rsa, my_rsa)	n
+tests/test_pkey.py	142		x		self.assertEqual(PUB_RSA.split()[1], key.get_base64())	n
+tests/test_pkey.py	147		x		self.assertEqual(RSA_PRIVATE_OUT, s.getvalue())	n
+tests/test_pkey.py	152		x		def test_load_rsa_transmutes_crypto_exceptions(self):	n
+tests/test_pkey.py	160		x		RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_pkey.py	165		x		RSAKey.from_private_key_file(_support("blank_rsa.key"))	n
+tests/test_pkey.py	167		x		def test_load_rsa_password(self):	n
+tests/test_pkey.py	169		x		_support("test_rsa_password.key"), "television"	n
+tests/test_pkey.py	171		x		self.assertEqual("ssh-rsa", key.get_name())	n
+tests/test_pkey.py	172		x		exp_rsa = b(FINGER_RSA.split()[1].replace(":", ""))	n
+tests/test_pkey.py	173		x		my_rsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	174		x		self.assertEqual(exp_rsa, my_rsa)	n
+tests/test_pkey.py	175		x		self.assertEqual(PUB_RSA.split()[1], key.get_base64())	n
+tests/test_pkey.py	178		x		def test_compare_rsa(self):	n
+tests/test_pkey.py	180		x		key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_pkey.py	187		x		def _sign_and_verify_rsa(self, algorithm, saved_sig):	n
+tests/test_pkey.py	188		x		key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_pkey.py	189				msg = key.sign_ssh_data(b"ice weasels", algorithm)	y
+tests/test_pkey.py	199				self.assertTrue(pub.verify_ssh_sig(b"ice weasels", msg))	y
+tests/test_pkey.py	201		x		def test_sign_and_verify_rsa_sha2_512(self):	n
+tests/test_pkey.py	202		x		self._sign_and_verify_rsa("rsa-sha2-512", SIGNED_RSA_512)	n
+tests/test_pkey.py	204		x		def test_sign_and_verify_rsa_sha2_256(self):	n
+tests/test_pkey.py	205		x		self._sign_and_verify_rsa("rsa-sha2-256", SIGNED_RSA_256)	n
+tests/test_pkey.py	207		x		def test_generate_rsa(self):	n
+tests/test_pkey.py	209				msg = key.sign_ssh_data(b"jerri blank", algorithm=None)	y
+tests/test_pkey.py	211				self.assertTrue(key.verify_ssh_sig(b"jerri blank", msg))	y
+tests/test_pkey.py	214		x		assert msg.get_text() == "rsa-sha2-512"	n
+tests/test_pkey.py	216		x		def test_generate_ecdsa(self):	n
+tests/test_pkey.py	217		x		key = ECDSAKey.generate()	n
+tests/test_pkey.py	218				msg = key.sign_ssh_data(b"jerri blank")	y
+tests/test_pkey.py	220				self.assertTrue(key.verify_ssh_sig(b"jerri blank", msg))	y
+tests/test_pkey.py	222		x		self.assertEqual(key.get_name(), "ecdsa-sha2-nistp256")	n
+tests/test_pkey.py	224		x		key = ECDSAKey.generate(bits=256)	n
+tests/test_pkey.py	225				msg = key.sign_ssh_data(b"jerri blank")	y
+tests/test_pkey.py	227				self.assertTrue(key.verify_ssh_sig(b"jerri blank", msg))	y
+tests/test_pkey.py	229		x		self.assertEqual(key.get_name(), "ecdsa-sha2-nistp256")	n
+tests/test_pkey.py	231		x		key = ECDSAKey.generate(bits=384)	n
+tests/test_pkey.py	232				msg = key.sign_ssh_data(b"jerri blank")	y
+tests/test_pkey.py	234				self.assertTrue(key.verify_ssh_sig(b"jerri blank", msg))	y
+tests/test_pkey.py	236		x		self.assertEqual(key.get_name(), "ecdsa-sha2-nistp384")	n
+tests/test_pkey.py	238		x		key = ECDSAKey.generate(bits=521)	n
+tests/test_pkey.py	239				msg = key.sign_ssh_data(b"jerri blank")	y
+tests/test_pkey.py	241				self.assertTrue(key.verify_ssh_sig(b"jerri blank", msg))	y
+tests/test_pkey.py	243		x		self.assertEqual(key.get_name(), "ecdsa-sha2-nistp521")	n
+tests/test_pkey.py	245		x		def test_load_ecdsa_256(self):	n
+tests/test_pkey.py	246		x		key = ECDSAKey.from_private_key_file(_support("ecdsa-256.key"))	n
+tests/test_pkey.py	247		x		self.assertEqual("ecdsa-sha2-nistp256", key.get_name())	n
+tests/test_pkey.py	248		x		exp_ecdsa = b(FINGER_ECDSA_256.split()[1].replace(":", ""))	n
+tests/test_pkey.py	249		x		my_ecdsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	250		x		self.assertEqual(exp_ecdsa, my_ecdsa)	n
+tests/test_pkey.py	251		x		self.assertEqual(PUB_ECDSA_256.split()[1], key.get_base64())	n
+tests/test_pkey.py	256		x		self.assertEqual(ECDSA_PRIVATE_OUT_256, s.getvalue())	n
+tests/test_pkey.py	258		x		key2 = ECDSAKey.from_private_key(s)	n
+tests/test_pkey.py	261		x		def test_load_ecdsa_password_256(self):	n
+tests/test_pkey.py	262		x		key = ECDSAKey.from_private_key_file(	n
+tests/test_pkey.py	263		x		_support("test_ecdsa_password_256.key"), b"television"	n
+tests/test_pkey.py	265		x		self.assertEqual("ecdsa-sha2-nistp256", key.get_name())	n
+tests/test_pkey.py	266		x		exp_ecdsa = b(FINGER_ECDSA_256.split()[1].replace(":", ""))	n
+tests/test_pkey.py	267		x		my_ecdsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	268		x		self.assertEqual(exp_ecdsa, my_ecdsa)	n
+tests/test_pkey.py	269		x		self.assertEqual(PUB_ECDSA_256.split()[1], key.get_base64())	n
+tests/test_pkey.py	272		x		def test_compare_ecdsa_256(self):	n
+tests/test_pkey.py	274		x		key = ECDSAKey.from_private_key_file(_support("ecdsa-256.key"))	n
+tests/test_pkey.py	276		x		pub = ECDSAKey(data=key.asbytes())	n
+tests/test_pkey.py	281		x		def test_sign_ecdsa_256(self):	n
+tests/test_pkey.py	282		x		# verify that the rsa private key can sign and verify	n
+tests/test_pkey.py	283		x		key = ECDSAKey.from_private_key_file(_support("ecdsa-256.key"))	n
+tests/test_pkey.py	284				msg = key.sign_ssh_data(b"ice weasels")	y
+tests/test_pkey.py	287		x		self.assertEqual("ecdsa-sha2-nistp256", msg.get_text())	n
+tests/test_pkey.py	288		x		# ECDSA signatures tend to be different each time, so we can't compare	n
+tests/test_pkey.py	293		x		pub = ECDSAKey(data=key.asbytes())	n
+tests/test_pkey.py	294				self.assertTrue(pub.verify_ssh_sig(b"ice weasels", msg))	y
+tests/test_pkey.py	296		x		def test_load_ecdsa_384(self):	n
+tests/test_pkey.py	297		x		key = ECDSAKey.from_private_key_file(_support("test_ecdsa_384.key"))	n
+tests/test_pkey.py	298		x		self.assertEqual("ecdsa-sha2-nistp384", key.get_name())	n
+tests/test_pkey.py	299		x		exp_ecdsa = b(FINGER_ECDSA_384.split()[1].replace(":", ""))	n
+tests/test_pkey.py	300		x		my_ecdsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	301		x		self.assertEqual(exp_ecdsa, my_ecdsa)	n
+tests/test_pkey.py	302		x		self.assertEqual(PUB_ECDSA_384.split()[1], key.get_base64())	n
+tests/test_pkey.py	307		x		self.assertEqual(ECDSA_PRIVATE_OUT_384, s.getvalue())	n
+tests/test_pkey.py	309		x		key2 = ECDSAKey.from_private_key(s)	n
+tests/test_pkey.py	312		x		def test_load_ecdsa_password_384(self):	n
+tests/test_pkey.py	313		x		key = ECDSAKey.from_private_key_file(	n
+tests/test_pkey.py	314		x		_support("test_ecdsa_password_384.key"), b"television"	n
+tests/test_pkey.py	316		x		self.assertEqual("ecdsa-sha2-nistp384", key.get_name())	n
+tests/test_pkey.py	317		x		exp_ecdsa = b(FINGER_ECDSA_384.split()[1].replace(":", ""))	n
+tests/test_pkey.py	318		x		my_ecdsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	319		x		self.assertEqual(exp_ecdsa, my_ecdsa)	n
+tests/test_pkey.py	320		x		self.assertEqual(PUB_ECDSA_384.split()[1], key.get_base64())	n
+tests/test_pkey.py	323		x		def test_load_ecdsa_transmutes_crypto_exceptions(self):	n
+tests/test_pkey.py	324		x		path = _support("ecdsa-256.key")	n
+tests/test_pkey.py	328		x		"paramiko.ecdsakey.serialization.load_der_private_key"	n
+tests/test_pkey.py	332		x		ECDSAKey.from_private_key_file(path)	n
+tests/test_pkey.py	334		x		def test_compare_ecdsa_384(self):	n
+tests/test_pkey.py	336		x		key = ECDSAKey.from_private_key_file(_support("test_ecdsa_384.key"))	n
+tests/test_pkey.py	338		x		pub = ECDSAKey(data=key.asbytes())	n
+tests/test_pkey.py	343		x		def test_sign_ecdsa_384(self):	n
+tests/test_pkey.py	344		x		# verify that the rsa private key can sign and verify	n
+tests/test_pkey.py	345		x		key = ECDSAKey.from_private_key_file(_support("test_ecdsa_384.key"))	n
+tests/test_pkey.py	346				msg = key.sign_ssh_data(b"ice weasels")	y
+tests/test_pkey.py	349		x		self.assertEqual("ecdsa-sha2-nistp384", msg.get_text())	n
+tests/test_pkey.py	350		x		# ECDSA signatures tend to be different each time, so we can't compare	n
+tests/test_pkey.py	355		x		pub = ECDSAKey(data=key.asbytes())	n
+tests/test_pkey.py	356				self.assertTrue(pub.verify_ssh_sig(b"ice weasels", msg))	y
+tests/test_pkey.py	358		x		def test_load_ecdsa_521(self):	n
+tests/test_pkey.py	359		x		key = ECDSAKey.from_private_key_file(_support("test_ecdsa_521.key"))	n
+tests/test_pkey.py	360		x		self.assertEqual("ecdsa-sha2-nistp521", key.get_name())	n
+tests/test_pkey.py	361		x		exp_ecdsa = b(FINGER_ECDSA_521.split()[1].replace(":", ""))	n
+tests/test_pkey.py	362		x		my_ecdsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	363		x		self.assertEqual(exp_ecdsa, my_ecdsa)	n
+tests/test_pkey.py	364		x		self.assertEqual(PUB_ECDSA_521.split()[1], key.get_base64())	n
+tests/test_pkey.py	374		x		key2 = ECDSAKey.from_private_key(s)	n
+tests/test_pkey.py	377		x		def test_load_ecdsa_password_521(self):	n
+tests/test_pkey.py	378		x		key = ECDSAKey.from_private_key_file(	n
+tests/test_pkey.py	379		x		_support("test_ecdsa_password_521.key"), b"television"	n
+tests/test_pkey.py	381		x		self.assertEqual("ecdsa-sha2-nistp521", key.get_name())	n
+tests/test_pkey.py	382		x		exp_ecdsa = b(FINGER_ECDSA_521.split()[1].replace(":", ""))	n
+tests/test_pkey.py	383		x		my_ecdsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	384		x		self.assertEqual(exp_ecdsa, my_ecdsa)	n
+tests/test_pkey.py	385		x		self.assertEqual(PUB_ECDSA_521.split()[1], key.get_base64())	n
+tests/test_pkey.py	388		x		def test_compare_ecdsa_521(self):	n
+tests/test_pkey.py	390		x		key = ECDSAKey.from_private_key_file(_support("test_ecdsa_521.key"))	n
+tests/test_pkey.py	392		x		pub = ECDSAKey(data=key.asbytes())	n
+tests/test_pkey.py	397		x		def test_sign_ecdsa_521(self):	n
+tests/test_pkey.py	398		x		# verify that the rsa private key can sign and verify	n
+tests/test_pkey.py	399		x		key = ECDSAKey.from_private_key_file(_support("test_ecdsa_521.key"))	n
+tests/test_pkey.py	400				msg = key.sign_ssh_data(b"ice weasels")	y
+tests/test_pkey.py	403		x		self.assertEqual("ecdsa-sha2-nistp521", msg.get_text())	n
+tests/test_pkey.py	404		x		# ECDSA signatures tend to be different each time, so we can't compare	n
+tests/test_pkey.py	409		x		pub = ECDSAKey(data=key.asbytes())	n
+tests/test_pkey.py	410				self.assertTrue(pub.verify_ssh_sig(b"ice weasels", msg))	y
+tests/test_pkey.py	412		x		def test_load_openssh_format_RSA_key(self):	n
+tests/test_pkey.py	414		x		_support("test_rsa_openssh.key"), b"television"	n
+tests/test_pkey.py	416		x		self.assertEqual("ssh-rsa", key.get_name())	n
+tests/test_pkey.py	417		x		self.assertEqual(PUB_RSA_2K_OPENSSH.split()[1], key.get_base64())	n
+tests/test_pkey.py	419		x		exp_rsa = b(FINGER_RSA_2K_OPENSSH.split()[1].replace(":", ""))	n
+tests/test_pkey.py	420		x		my_rsa = hexlify(key.get_fingerprint())	n
+tests/test_pkey.py	421		x		self.assertEqual(exp_rsa, my_rsa)	n
+tests/test_pkey.py	423		x		def test_loading_openssh_RSA_keys_uses_correct_p_q(self):	n
+tests/test_pkey.py	426		x		"paramiko.rsakey.rsa.RSAPrivateNumbers", wraps=RSAPrivateNumbers	n
+tests/test_pkey.py	430		x		_support("test_rsa_openssh.key"), b"television"	n
+tests/test_pkey.py	435		x		assert kwargs["p"] == RSA_2K_OPENSSH_P	n
+tests/test_pkey.py	436		x		assert kwargs["q"] == RSA_2K_OPENSSH_Q	n
+tests/test_pkey.py	439		x		key = ECDSAKey.from_private_key_file(	n
+tests/test_pkey.py	440		x		_support("test_ecdsa_384_openssh.key"), b"television"	n
+tests/test_pkey.py	442		x		self.assertEqual("ecdsa-sha2-nistp384", key.get_name())	n
+tests/test_pkey.py	451		x		file_ = _support("test_rsa_password.key")	n
+tests/test_pkey.py	467		x		def test_load_openssh_format_RSA_nopad(self):	n
+tests/test_pkey.py	469		x		RSAKey.from_private_key_file(_support("test_rsa_openssh_nopad.key"))	n
+tests/test_pkey.py	472		x		key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_pkey.py	476		x		def test_ed25519(self):	n
+tests/test_pkey.py	477		x		key1 = Ed25519Key.from_private_key_file(_support("ed25519.key"))	n
+tests/test_pkey.py	478		x		key2 = Ed25519Key.from_private_key_file(	n
+tests/test_pkey.py	479		x		_support("test_ed25519_password.key"), b"abc123"	n
+tests/test_pkey.py	483		x		def test_ed25519_funky_padding(self):	n
+tests/test_pkey.py	485		x		Ed25519Key.from_private_key_file(	n
+tests/test_pkey.py	486		x		_support("test_ed25519-funky-padding.key")	n
+tests/test_pkey.py	489		x		def test_ed25519_funky_padding_with_passphrase(self):	n
+tests/test_pkey.py	491		x		Ed25519Key.from_private_key_file(	n
+tests/test_pkey.py	492		x		_support("test_ed25519-funky-padding_password.key"), b"asdf"	n
+tests/test_pkey.py	495		x		def test_ed25519_compare(self):	n
+tests/test_pkey.py	497		x		key = Ed25519Key.from_private_key_file(_support("ed25519.key"))	n
+tests/test_pkey.py	499		x		pub = Ed25519Key(data=key.asbytes())	n
+tests/test_pkey.py	508		x		def test_ed25519_32bit_collision(self):	n
+tests/test_pkey.py	511		x		original = Ed25519Key.from_private_key_file(	n
+tests/test_pkey.py	512		x		_support("badhash_key1.ed25519.key")	n
+tests/test_pkey.py	514		x		generated = Ed25519Key.from_private_key_file(	n
+tests/test_pkey.py	515		x		_support("badhash_key2.ed25519.key")	n
+tests/test_pkey.py	519		x		def test_ed25519_nonbytes_password(self):	n
+tests/test_pkey.py	521		x		Ed25519Key.from_private_key_file(	n
+tests/test_pkey.py	522		x		_support("test_ed25519_password.key"),	n
+tests/test_pkey.py	529		x		def test_ed25519_load_from_file_obj(self):	n
+tests/test_pkey.py	530		x		with open(_support("ed25519.key")) as pkey_fileobj:	n
+tests/test_pkey.py	531		x		key = Ed25519Key.from_private_key(pkey_fileobj)	n
+tests/test_pkey.py	537		x		file_ = _support("test_rsa_password.key")	n
+tests/test_pkey.py	555		x		source = _support("test_ecdsa_384.key")	n
+tests/test_pkey.py	564		x		key = ECDSAKey(filename=source, password=password)	n
+tests/test_pkey.py	588		x		source = _support("test_ecdsa_384.key")	n
+tests/test_pkey.py	591		x		key = ECDSAKey(filename=source, password=password)	n
+tests/test_pkey.py	598		x		reloaded = ECDSAKey(filename=new, password=newpassword)	n
+tests/test_transport.py	117		x		host_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_transport.py	144		x		self.assertTrue(("aes256-cbc", "aes192-cbc") != o.ciphers)	n
+tests/test_transport.py	145		x		o.ciphers = ("aes256-cbc", "aes192-cbc")	n
+tests/test_transport.py	146		x		self.assertEqual(("aes256-cbc", "aes192-cbc"), o.ciphers)	n
+tests/test_transport.py	148		x		o.ciphers = ("aes256-cbc", "made-up-cipher")	n
+tests/test_transport.py	183		x		host_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_transport.py	209		x		host_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_transport.py	231		x		options.ciphers = ("aes256-cbc",)	n
+tests/test_transport.py	235		x		self.assertEqual("aes256-cbc", self.tc.local_cipher)	n
+tests/test_transport.py	236		x		self.assertEqual("aes256-cbc", self.tc.remote_cipher)	n
+tests/test_transport.py	860		x		host_key = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_transport.py	1110		x		"keys": ["rsa-sha2-512"],	n
+tests/test_transport.py	1111		x		"kex": ["diffie-hellman-group14-sha256"],	n
+tests/test_transport.py	1118		x		assert "rsa-sha2-512" in t._preferred_keys	n
+tests/test_transport.py	1119		x		assert "rsa-sha2-512" not in t.preferred_keys	n
+tests/test_transport.py	1121		x		assert "rsa-sha2-512-cert-v01@openssh.com" not in t.preferred_keys	n
+tests/test_transport.py	1122		x		assert "diffie-hellman-group14-sha256" in t._preferred_kex	n
+tests/test_transport.py	1123		x		assert "diffie-hellman-group14-sha256" not in t.preferred_kex	n
+tests/test_transport.py	1131		x		"keys": ["rsa-sha2-256"],	n
+tests/test_transport.py	1132		x		"kex": ["diffie-hellman-group14-sha256"],	n
+tests/test_transport.py	1160		x		assert "rsa-sha2-256" not in server_keys	n
+tests/test_transport.py	1161		x		assert "diffie-hellman-group14-sha256" not in kexen	n
+tests/test_transport.py	1166		x		# NOTE: these all rely on the default server() hostkey being RSA	n
+tests/test_transport.py	1176		x		assert tc.host_key_type == "rsa-sha2-512"	n
+tests/test_transport.py	1181		x		init=dict(disabled_algorithms=dict(keys=["rsa-sha2-512"]))	n
+tests/test_transport.py	1183		x		assert tc.host_key_type == "rsa-sha2-256"	n
+tests/test_transport.py	1210		x		hostkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_transport.py	1215		x		assert tc.host_key_type == "rsa-sha2-512"	n
+tests/test_transport.py	1228		x		"server-sig-algs": b"ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256"  # noqa	n
+tests/test_transport.py	1232		x		privkey = RSAKey.from_private_key_file(_support("rsa.key"))	n
+tests/test_transport.py	1237		x		disabled_algorithms=dict(pubkeys=["rsa-sha2-512"])	n
+tests/test_transport.py	1243		x		assert tc._agreed_pubkey_algorithm == "rsa-sha2-256"	n
+tests/test_transport.py	1316		x		# waiting for things like MSG_KEXECDH_REPLY (for eg curve25519).	n
+tests/test_util.py	35		x		secure.example.com ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEA1PD6U2/TVxET6lkpKhOk5r\	n
+tests/test_util.py	38		x		happy.example.com ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEA8bP1ZA7DCZDB9J0s50l31M\	n
+tests/test_util.py	65		x		"ECDSAKey",	n
+tests/test_util.py	66		x		"Ed25519Key",	n
+tests/test_util.py	120		x		hostdict["secure.example.com"]["ssh-rsa"].get_fingerprint()	n

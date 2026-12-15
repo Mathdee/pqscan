@@ -1,0 +1,18 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+package-lock.json	792		x		"node_modules/ecdsa-sig-formatter": {	n
+package-lock.json	794		x		"resolved": "https://registry.npmjs.org/ecdsa-sig-formatter/-/ecdsa-sig-formatter-1.0.11.tgz",	n
+package-lock.json	1364		x		"ecdsa-sig-formatter": "1.0.11",	n
+src/encryption-helper.js	38	x	x	x	const localCurve = crypto.createECDH('prime256v1');	y
+src/vapid-helper.js	39	x	x	x	const curve = crypto.createECDH('prime256v1');	y
+src/vapid-helper.js	225		x	x	alg: 'ES256'	y
+src/vapid-helper.js	234				const jwt = jws.sign({	y
+src/vapid-helper.js	248		x		'Crypto-Key': 'p256ecdsa=' + publicKey	n
+test/test-encryption-helper.js	7	x	x	x	const userCurve = crypto.createECDH('prime256v1');	y
+test/test-generate-request-details.js	14	x	x	x	const userCurve = crypto.createECDH('prime256v1');	y
+test/test-vapid-helper.js	45		x	x	spyOn(crypto, 'createECDH', () => {	n
+test/testSendNotification.js	56	x	x	x	const userCurve = crypto.createECDH('prime256v1');	y
+test/testSendNotification.js	179		x		return key.indexOf('p256ecdsa=') === 0;	n
+test/testSendNotification.js	182		x		assert.equal(vapidKeyHeader.indexOf('p256ecdsa='), 0, 'Crypto-Key header correct');	n
+test/testSendNotification.js	183		x		vapidKey = vapidKeyHeader.substring('p256ecdsa='.length);	n
+test/testSendNotification.js	196		x		// assert(jws.verify(jwt, 'ES256', appServerVapidPublicKey)), 'JWT valid');	n
+test/testSendNotification.js	199		x		assert.equal(decoded.header.alg, 'ES256');	n

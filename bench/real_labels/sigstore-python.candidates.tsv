@@ -1,0 +1,197 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+sigstore/_internal/key_details.py	25		x		from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa	n
+sigstore/_internal/key_details.py	42		x		# RSA PKCS1v15	n
+sigstore/_internal/key_details.py	44		x		PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256,	n
+sigstore/_internal/key_details.py	49		x		PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256,	n
+sigstore/_internal/key_details.py	54		x		PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256,	n
+sigstore/_internal/key_details.py	58		x		# ECDSA	n
+sigstore/_internal/key_details.py	60		x		PublicKeyDetails.PKIX_ECDSA_P256_SHA_256,	n
+sigstore/_internal/key_details.py	65		x		PublicKeyDetails.PKIX_ECDSA_P384_SHA_384,	n
+sigstore/_internal/key_details.py	70		x		PublicKeyDetails.PKIX_ECDSA_P521_SHA_512,	n
+sigstore/_internal/key_details.py	74		x		# Ed25519	n
+sigstore/_internal/key_details.py	76		x		PublicKeyDetails.PKIX_ED25519,	n
+sigstore/_internal/key_details.py	81		x		PublicKeyDetails.PKIX_ED25519_PH,	n
+sigstore/_internal/key_details.py	109		x		entries. Pure ed25519 (no prehash) raises ``ValueError``.	n
+sigstore/_internal/key_details.py	132		x		key_details = PublicKeyDetails.PKIX_ECDSA_P256_SHA_256	n
+sigstore/_internal/key_details.py	134		x		key_details = PublicKeyDetails.PKIX_ECDSA_P384_SHA_384	n
+sigstore/_internal/key_details.py	136		x		key_details = PublicKeyDetails.PKIX_ECDSA_P521_SHA_512	n
+sigstore/_internal/key_details.py	139		x		elif isinstance(public_key, rsa.RSAPublicKey):	n
+sigstore/_internal/key_details.py	141			x	if isinstance(params, padding.PKCS1v15):	n
+sigstore/_internal/key_details.py	142		x		key_details = PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256	n
+sigstore/_internal/key_details.py	148			x	if isinstance(params, padding.PKCS1v15):	n
+sigstore/_internal/key_details.py	149		x		key_details = PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256	n
+sigstore/_internal/key_details.py	155			x	if isinstance(params, padding.PKCS1v15):	n
+sigstore/_internal/key_details.py	156		x		key_details = PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256	n
+sigstore/_internal/key_details.py	162		x		raise ValueError(f"Unsupported RSA key size: {public_key.key_size}")	n
+sigstore/_internal/key_details.py	163		x		elif isinstance(public_key, ed25519.Ed25519PublicKey):	n
+sigstore/_internal/key_details.py	164		x		key_details = PublicKeyDetails.PKIX_ED25519	n
+sigstore/_internal/key_details.py	165		x		# There is likely no need to explicitly detect PKIX_ED25519_PH, especially since the cryptography	n
+sigstore/_internal/key_details.py	166		x		# library does not yet support Ed25519ph.	n
+sigstore/_internal/sct.py	24		x		from cryptography.hazmat.primitives.asymmetric import ec, rsa	n
+sigstore/_internal/sct.py	210		x		if not isinstance(issuer_pubkey, rsa.RSAPublicKey | ec.EllipticCurvePublicKey):	n
+sigstore/_internal/sct.py	212		x		f"SCT verify: invalid issuer pubkey format (not ECDSA or RSA): {issuer_pubkey}"	n
+sigstore/_internal/trust.py	30		x		from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa	n
+sigstore/_internal/trust.py	66		x		_RSA_SHA_256_DETAILS: ClassVar = {	n
+sigstore/_internal/trust.py	67		x		common_v1.PublicKeyDetails.PKCS1_RSA_PKCS1V5,	n
+sigstore/_internal/trust.py	68		x		common_v1.PublicKeyDetails.PKIX_RSA_PKCS1V15_2048_SHA256,	n
+sigstore/_internal/trust.py	69		x		common_v1.PublicKeyDetails.PKIX_RSA_PKCS1V15_3072_SHA256,	n
+sigstore/_internal/trust.py	70		x		common_v1.PublicKeyDetails.PKIX_RSA_PKCS1V15_4096_SHA256,	n
+sigstore/_internal/trust.py	74		x		common_v1.PublicKeyDetails.PKIX_ECDSA_P256_SHA_256: hashes.SHA256(),	n
+sigstore/_internal/trust.py	75		x		common_v1.PublicKeyDetails.PKIX_ECDSA_P384_SHA_384: hashes.SHA384(),	n
+sigstore/_internal/trust.py	76		x		common_v1.PublicKeyDetails.PKIX_ECDSA_P521_SHA_512: hashes.SHA512(),	n
+sigstore/_internal/trust.py	90		x		if public_key.key_details in self._RSA_SHA_256_DETAILS:	n
+sigstore/_internal/trust.py	92		x		key = load_der_public_key(public_key.raw_bytes, types=(rsa.RSAPublicKey,))	n
+sigstore/_internal/trust.py	98		x		elif public_key.key_details == common_v1.PublicKeyDetails.PKIX_ED25519:	n
+sigstore/_internal/trust.py	101		x		public_key.raw_bytes, types=(ed25519.Ed25519PublicKey,)	n
+sigstore/_internal/trust.py	114		x		if isinstance(self.key, rsa.RSAPublicKey) and self.hash_algorithm is not None:	n
+sigstore/_internal/trust.py	115				self.key.verify(	y
+sigstore/_internal/trust.py	119	x		x	padding=padding.PKCS1v15(),	n
+sigstore/_internal/trust.py	126				self.key.verify(	y
+sigstore/_internal/trust.py	129	x	x	x	signature_algorithm=ec.ECDSA(self.hash_algorithm),	y
+sigstore/_internal/trust.py	132		x		isinstance(self.key, ed25519.Ed25519PublicKey)	n
+sigstore/_internal/trust.py	135				self.key.verify(	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	26		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	30		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	34		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	38		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	42		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	46		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	50		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	54		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	58		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/root.json	62		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	9		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	23		x		"keyDetails": "PKIX_ED25519",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	38		x		"keyDetails": "PKIX_ED25519",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	53		x		"keyDetails": "PKIX_ED25519",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	67		x		"keyDetails": "PKIX_ED25519",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	125		x		"keyDetails": "PKCS1_RSA_PKCS1V5",	n
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	140		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	155		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	169		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstage.dev/trusted_root.json	183		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	34		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	38		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	42		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	46		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	54		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	58		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	66		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	70		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	78		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	82		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	90		x		"keytype": "ecdsa",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json	94		x		"scheme": "ecdsa-sha2-nistp256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/trusted_root.json	9		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/trusted_root.json	23		x		"keyDetails": "PKIX_ED25519",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/trusted_root.json	79		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_store/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/trusted_root.json	94		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+sigstore/_utils.py	29		x		from cryptography.hazmat.primitives.asymmetric import ec, ed25519, rsa	n
+sigstore/_utils.py	42		x		PublicKey = rsa.RSAPublicKey | ec.EllipticCurvePublicKey | ed25519.Ed25519PublicKey	n
+sigstore/_utils.py	45		x		type[rsa.RSAPublicKey]	n
+sigstore/_utils.py	47		x		| type[ed25519.Ed25519PublicKey]	n
+sigstore/_utils.py	68		x		rsa.RSAPublicKey,	n
+sigstore/_utils.py	70		x		ed25519.Ed25519PublicKey,	n
+sigstore/_utils.py	94		x		rsa.RSAPublicKey,	n
+sigstore/_utils.py	96		x		ed25519.Ed25519PublicKey,	n
+sigstore/dsse/__init__.py	277	x	x	x	signature = key.sign(pae, ec.ECDSA(hashes.SHA256()))	y
+sigstore/dsse/__init__.py	303		x		f"DSSE: unsupported key type: {type(key).__name__} (only ECDSA is supported)"	n
+sigstore/dsse/__init__.py	309	x	x	x	key.verify(signature, pae, ec.ECDSA(hashes.SHA256()))	y
+sigstore/sign.py	106	x		x	self.__cached_private_key = ec.generate_private_key(ec.SECP256R1())	y
+sigstore/sign.py	115	x		x	return ec.generate_private_key(ec.SECP256R1())	y
+sigstore/sign.py	142				return builder.sign(self._private_key, hashes.SHA256())	y
+sigstore/sign.py	257				artifact_signature = self._private_key.sign(	y
+sigstore/sign.py	258	x	x	x	hashed_input.digest, ec.ECDSA(hashed_input._as_prehashed())	y
+sigstore/verify/verifier.py	473				signing_key.verify(	y
+sigstore/verify/verifier.py	476	x	x	x	ec.ECDSA(hashed_input._as_prehashed()),	y
+sigstore/verify/verifier.py	507		x		ECDSA key.	n
+sigstore/verify/verifier.py	514		x		"(only ECDSA secp256r1, secp384r1, and secp521r1 are supported)"	n
+sigstore/verify/verifier.py	520		x		"(only ECDSA secp256r1, secp384r1, and secp521r1 are supported)"	n
+test/assets/staging-tuf/17.targets.json	25		x		"keytype": "ecdsa",	y
+test/assets/staging-tuf/17.targets.json	29		x		"scheme": "ecdsa-sha2-nistp256",	y
+test/assets/staging-tuf/targets/ed6a9cf4e7c2e3297a4b5974fce0d17132f03c63512029d7aa3a402b43acab49.trusted_root.json	9		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/staging-tuf/targets/ed6a9cf4e7c2e3297a4b5974fce0d17132f03c63512029d7aa3a402b43acab49.trusted_root.json	23		x		"keyDetails": "PKIX_ED25519",	y
+test/assets/staging-tuf/targets/ed6a9cf4e7c2e3297a4b5974fce0d17132f03c63512029d7aa3a402b43acab49.trusted_root.json	61		x		"keyDetails": "PKCS1_RSA_PKCS1V5",	n
+test/assets/staging-tuf/targets/ed6a9cf4e7c2e3297a4b5974fce0d17132f03c63512029d7aa3a402b43acab49.trusted_root.json	76		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/staging-tuf/targets/ed6a9cf4e7c2e3297a4b5974fce0d17132f03c63512029d7aa3a402b43acab49.trusted_root.json	91		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trust_config/config.badtype.json	11		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trust_config/config.badtype.json	67		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trust_config/config.badtype.json	82		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trust_config/config.v1.json	11		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trust_config/config.v1.json	67		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trust_config/config.v1.json	82		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.badtype.json	9		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.badtype.json	65		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.badtype.json	80		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.v1.json	9		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.v1.json	65		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.v1.json	80		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.v1.local_tlog_ed25519_rekor-tiles.json	9		x		"keyDetails": "PKIX_ED25519",	y
+test/assets/trusted_root/trustedroot.v1.local_tlog_ed25519_rekor-tiles.json	65		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/trusted_root/trustedroot.v1.local_tlog_ed25519_rekor-tiles.json	80		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/tsa/trust_config.json	11		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/tsa/trust_config.json	74		x		"keyDetails": "PKCS1_RSA_PKCS1V5",	n
+test/assets/tsa/trust_config.json	89		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/tsa/trust_config.json	104		x		"keyDetails": "PKIX_ECDSA_P256_SHA_256",	y
+test/assets/x509/build-testcases.py	86				return builder.sign(private_key=privkey, algorithm=hashes.SHA256())	y
+test/unit/internal/test_key_details.py	20		x		from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed25519, padding, rsa	n
+test/unit/internal/test_key_details.py	33	x		x	return_value=ec.generate_private_key(ec.SECP256R1()).public_key()	y
+test/unit/internal/test_key_details.py	38	x		x	return_value=ec.generate_private_key(ec.SECP384R1()).public_key()	y
+test/unit/internal/test_key_details.py	43	x		x	return_value=ec.generate_private_key(ec.SECP521R1()).public_key()	y
+test/unit/internal/test_key_details.py	46		x		# rsa pkcs1	n
+test/unit/internal/test_key_details.py	49	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	53	x		x	signature_algorithm_parameters=padding.PKCS1v15(),	n
+test/unit/internal/test_key_details.py	57	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	61	x		x	signature_algorithm_parameters=padding.PKCS1v15(),	n
+test/unit/internal/test_key_details.py	65	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	69	x		x	signature_algorithm_parameters=padding.PKCS1v15(),	n
+test/unit/internal/test_key_details.py	71		x		# ed25519	n
+test/unit/internal/test_key_details.py	74	x	x	x	return_value=ed25519.Ed25519PrivateKey.generate().public_key(),	y
+test/unit/internal/test_key_details.py	121	x		x	return_value=ec.generate_private_key(DummyCurve()).public_key()	y
+test/unit/internal/test_key_details.py	126		x		# Unsupported RSA padding	n
+test/unit/internal/test_key_details.py	130	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	134	x		x	signature_algorithm_parameters=padding.PSS(	n
+test/unit/internal/test_key_details.py	136			x	salt_length=padding.PSS.MAX_LENGTH,	n
+test/unit/internal/test_key_details.py	144	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	148	x		x	signature_algorithm_parameters=padding.PSS(	n
+test/unit/internal/test_key_details.py	150			x	salt_length=padding.PSS.MAX_LENGTH,	n
+test/unit/internal/test_key_details.py	158	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	162	x		x	signature_algorithm_parameters=padding.PSS(	n
+test/unit/internal/test_key_details.py	164			x	salt_length=padding.PSS.MAX_LENGTH,	n
+test/unit/internal/test_key_details.py	169		x		# Unsupported RSA key size	n
+test/unit/internal/test_key_details.py	173	x	x	x	return_value=rsa.generate_private_key(	y
+test/unit/internal/test_key_details.py	177	x		x	signature_algorithm_parameters=padding.PKCS1v15(),	n
+test/unit/internal/test_key_details.py	179		x		"Unsupported RSA key size: 1024",	n
+test/unit/internal/test_key_details.py	185	x	x	x	return_value=dsa.generate_private_key(key_size=1024).public_key()	y
+test/unit/internal/test_trust.py	209		x		"trusted_root/trustedroot.v1.local_tlog_ed25519_rekor-tiles.json",	n
+test/unit/test_dsse.py	19		x		from cryptography.hazmat.primitives.asymmetric import ed25519, rsa	n
+test/unit/test_dsse.py	118	x	x	x	rsa.generate_private_key(public_exponent=65537, key_size=2048).public_key(),	y
+test/unit/test_dsse.py	122	x	x	x	ed25519.Ed25519PrivateKey.generate().public_key(),	y
+test/unit/test_dsse.py	123		x		"Ed25519PublicKey",	n
+test/unit/test_dsse.py	140		x		match=f"DSSE: unsupported key type: {expected_name} \\(only ECDSA is supported\\)",	n
+test/unit/test_sign.py	39	x		x	signer._Signer__cached_private_key = ec.generate_private_key(ec.SECP256R1())	y
+test/unit/verify/test_verifier.py	27		x		from cryptography.hazmat.primitives.asymmetric import ec, ed25519, rsa	n
+test/unit/verify/test_verifier.py	476	x		x	_CA_KEY = ec.generate_private_key(ec.SECP384R1())	y
+test/unit/verify/test_verifier.py	611		x		`test_ed25519_signing_cert_chain_rejected`.	n
+test/unit/verify/test_verifier.py	624		x		def test_ecdsa_dsse(self, verifier, null_policy):	n
+test/unit/verify/test_verifier.py	625	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+test/unit/verify/test_verifier.py	629	x	x	x	ec.ECDSA(hashes.SHA256()),	y
+test/unit/verify/test_verifier.py	639		x		def test_ecdsa_message_signature(self, verifier, null_policy):	n
+test/unit/verify/test_verifier.py	640	x		x	key = ec.generate_private_key(ec.SECP256R1())	y
+test/unit/verify/test_verifier.py	642	x	x	x	signature = key.sign(self.payload, ec.ECDSA(hashes.SHA256()))	y
+test/unit/verify/test_verifier.py	655	x	x	x	ed25519.Ed25519PrivateKey.generate().public_key(),	y
+test/unit/verify/test_verifier.py	657		x		"Ed25519PublicKey",	n
+test/unit/verify/test_verifier.py	659		x		# Neutral small-order Ed25519 point with S = 0 universal signature	n
+test/unit/verify/test_verifier.py	661		x		ed25519.Ed25519PublicKey.from_public_bytes(bytes([1]) + bytes(31)),	n
+test/unit/verify/test_verifier.py	663		x		"Ed25519PublicKey",	n
+test/unit/verify/test_verifier.py	666	x	x	x	rsa.generate_private_key(	y
+test/unit/verify/test_verifier.py	680		x		r"\(only ECDSA secp256r1, secp384r1, and secp521r1 are supported\)"	n
+test/unit/verify/test_verifier.py	695	x		x	key = ec.generate_private_key(ec.SECP256K1())	y
+test/unit/verify/test_verifier.py	710		x		# Patch an Ed25519 SPKI OID (1.3.101.112) to an unknown OID (1.3.101.127)	n
+test/unit/verify/test_verifier.py	712	x	x	x	ed_cert = _leaf_cert(ed25519.Ed25519PrivateKey.generate().public_key())	y
+test/unit/verify/test_verifier.py	720		x		r"\(only ECDSA secp256r1, secp384r1, and secp521r1 are supported\)"	n
+test/unit/verify/test_verifier.py	729		x		def test_ed25519_signing_cert_chain_rejected(self, monkeypatch, null_policy):	n
+test/unit/verify/test_verifier.py	731		x		Runs steps (1), (3), (6), and (7) for an Ed25519 signing certificate	n
+test/unit/verify/test_verifier.py	748	x	x	x	key = ed25519.Ed25519PrivateKey.generate()	y
+test/unit/verify/test_verifier.py	756		x		r"Unsupported signing certificate key type: Ed25519PublicKey "	n
+test/unit/verify/test_verifier.py	757		x		r"\(only ECDSA secp256r1, secp384r1, and secp521r1 are supported\)"	n

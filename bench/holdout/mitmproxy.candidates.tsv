@@ -1,0 +1,88 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+mitmproxy/addons/tlsconfig.py	35		x		"ECDHE-ECDSA-AES128-GCM-SHA256",	n
+mitmproxy/addons/tlsconfig.py	36		x		"ECDHE-RSA-AES128-GCM-SHA256",	n
+mitmproxy/addons/tlsconfig.py	37		x		"ECDHE-ECDSA-AES256-GCM-SHA384",	n
+mitmproxy/addons/tlsconfig.py	38		x		"ECDHE-RSA-AES256-GCM-SHA384",	n
+mitmproxy/addons/tlsconfig.py	39		x		"ECDHE-ECDSA-CHACHA20-POLY1305",	n
+mitmproxy/addons/tlsconfig.py	40		x		"ECDHE-RSA-CHACHA20-POLY1305",	n
+mitmproxy/addons/tlsconfig.py	41		x		"DHE-RSA-AES128-GCM-SHA256",	n
+mitmproxy/addons/tlsconfig.py	42		x		"DHE-RSA-AES256-GCM-SHA384",	n
+mitmproxy/addons/tlsconfig.py	43		x		"DHE-RSA-CHACHA20-POLY1305",	n
+mitmproxy/addons/tlsconfig.py	44		x		"ECDHE-ECDSA-AES128-SHA256",	n
+mitmproxy/addons/tlsconfig.py	45		x		"ECDHE-RSA-AES128-SHA256",	n
+mitmproxy/addons/tlsconfig.py	46		x		"ECDHE-ECDSA-AES128-SHA",	n
+mitmproxy/addons/tlsconfig.py	47		x		"ECDHE-RSA-AES128-SHA",	n
+mitmproxy/addons/tlsconfig.py	48		x		"ECDHE-ECDSA-AES256-SHA384",	n
+mitmproxy/addons/tlsconfig.py	49		x		"ECDHE-RSA-AES256-SHA384",	n
+mitmproxy/addons/tlsconfig.py	50		x		"ECDHE-ECDSA-AES256-SHA",	n
+mitmproxy/addons/tlsconfig.py	51		x		"ECDHE-RSA-AES256-SHA",	n
+mitmproxy/addons/tlsconfig.py	52		x		"DHE-RSA-AES128-SHA256",	n
+mitmproxy/addons/tlsconfig.py	53		x		"DHE-RSA-AES256-SHA256",	n
+mitmproxy/addons/tlsconfig.py	55		x		"AES256-GCM-SHA384",	n
+mitmproxy/addons/tlsconfig.py	57		x		"AES256-SHA256",	n
+mitmproxy/addons/tlsconfig.py	59		x		"AES256-SHA",	n
+mitmproxy/addons/tlsconfig.py	188		x		name="tls_ecdh_curve_client",	n
+mitmproxy/addons/tlsconfig.py	191		x		help="Use a specific elliptic curve for ECDHE key exchange on client connections. "	n
+mitmproxy/addons/tlsconfig.py	195		x		name="tls_ecdh_curve_server",	n
+mitmproxy/addons/tlsconfig.py	198		x		help="Use a specific elliptic curve for ECDHE key exchange on server connections. "	n
+mitmproxy/addons/tlsconfig.py	271		x		ecdh_curve=net_tls.get_curve(ctx.options.tls_ecdh_curve_client),	n
+mitmproxy/addons/tlsconfig.py	366		x		ecdh_curve=net_tls.get_curve(ctx.options.tls_ecdh_curve_server),	n
+mitmproxy/addons/tlsconfig.py	567		x		if "tls_ecdh_curve_client" in updated or "tls_ecdh_curve_server" in updated:	n
+mitmproxy/addons/tlsconfig.py	568		x		for ecdh_curve in [	n
+mitmproxy/addons/tlsconfig.py	569		x		ctx.options.tls_ecdh_curve_client,	n
+mitmproxy/addons/tlsconfig.py	570		x		ctx.options.tls_ecdh_curve_server,	n
+mitmproxy/addons/tlsconfig.py	572		x		if ecdh_curve is not None and ecdh_curve not in net_tls.EC_CURVES:	n
+mitmproxy/addons/tlsconfig.py	574		x		f"Invalid ECDH curve: {ecdh_curve!r}. Valid curves are: {', '.join(net_tls.EC_CURVES)}"	n
+mitmproxy/certs.py	20		x		from cryptography.hazmat.primitives.asymmetric import dsa	n
+mitmproxy/certs.py	22		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+mitmproxy/certs.py	253		x		if isinstance(public_key, rsa.RSAPublicKey):	n
+mitmproxy/certs.py	254		x		return "RSA", public_key.key_size	n
+mitmproxy/certs.py	255		x		if isinstance(public_key, dsa.DSAPublicKey):	n
+mitmproxy/certs.py	256		x		return "DSA", public_key.key_size	n
+mitmproxy/certs.py	324		x		) -> tuple[rsa.RSAPrivateKeyWithSerialization, x509.Certificate]:	n
+mitmproxy/certs.py	327	x	x	x	private_key = rsa.generate_private_key(	y
+mitmproxy/certs.py	368	x			cert = builder.sign(private_key=private_key, algorithm=hashes.SHA256())  # type: ignore	y
+mitmproxy/certs.py	403		x		privkey: rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey,	n
+mitmproxy/certs.py	493	x			cert = builder.sign(private_key=privkey, algorithm=hashes.SHA256())  # type: ignore	y
+mitmproxy/certs.py	498		x		privkey: rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey,	n
+mitmproxy/certs.py	517	x			crl = builder.sign(private_key=privkey, algorithm=hashes.SHA256())	y
+mitmproxy/certs.py	524		x		privatekey: rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey	n
+mitmproxy/certs.py	542		x		default_privatekey: rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey	n
+mitmproxy/certs.py	552		x		default_privatekey: rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey,	n
+mitmproxy/certs.py	661		x		key: rsa.RSAPrivateKeyWithSerialization	n
+mitmproxy/certs.py	823		x		) -> rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey:	n
+mitmproxy/net/tls.py	158		x		ecdh_curve: EllipticCurve | None,	n
+mitmproxy/net/tls.py	173		x		# ECDHE for Key exchange	n
+mitmproxy/net/tls.py	174		x		if ecdh_curve is not None:	n
+mitmproxy/net/tls.py	176		x		context.set_tmp_ecdh(ecdh_curve)	n
+mitmproxy/net/tls.py	201		x		ecdh_curve: EllipticCurve | None,	n
+mitmproxy/net/tls.py	213		x		ecdh_curve=ecdh_curve,	n
+mitmproxy/net/tls.py	250		x		ecdh_curve: EllipticCurve | None,	n
+mitmproxy/net/tls.py	262		x		ecdh_curve=ecdh_curve,	n
+mitmproxy/proxy/layers/quic/_hooks.py	9		x		from cryptography.hazmat.primitives.asymmetric import dsa	n
+mitmproxy/proxy/layers/quic/_hooks.py	11		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+mitmproxy/proxy/layers/quic/_hooks.py	30		x		dsa.DSAPrivateKey | ec.EllipticCurvePrivateKey | rsa.RSAPrivateKey | None	n
+mitmproxy/tools/web/static/index-DA3bdZbQ.js	1		x		import{c as pe,R as ql,a as we,r as L,b as Ae,d as me,j as o,e as E,f as Ai,u as Hl,g as Vl,h as Li,s as Yt,i as Ul,Z as Wl,T as Bl,U as zl,k as Kl,A as Gl,S as	n
+mitmproxy/tools/web/static/vendor-DXVK1cAY.js	55		x		}`,{label:"class",detail:"definition",type:"keyword"}),Yi('import {${names}} from "${module}"\n${}',{label:"import",detail:"named",type:"keyword"}),Yi('import $	n
+test/mitmproxy/addons/test_tlsconfig.py	91		x		with pytest.raises(Exception, match="Invalid ECDH curve"):	n
+test/mitmproxy/addons/test_tlsconfig.py	92		x		tctx.configure(ta, tls_ecdh_curve_client="invalid")	n
+test/mitmproxy/addons/test_tlsconfig.py	261		x		ciphers_client="ECDHE-ECDSA-AES128-GCM-SHA256",	n
+test/mitmproxy/addons/test_tlsconfig.py	419		x		ctx.client.cipher_list = ["TLS_AES_256_GCM_SHA384", "ECDHE-RSA-AES128-SHA"]	n
+test/mitmproxy/net/test_tls.py	40		x		ecdh_curve=None,	n
+test/mitmproxy/net/test_tls.py	52		x		ecdh_curve=None,	n
+test/mitmproxy/test_certs.py	13		x		from cryptography.hazmat.primitives.asymmetric import rsa	n
+test/mitmproxy/test_certs.py	198		x		) -> tuple[rsa.RSAPrivateKey, x509.Certificate]:	n
+test/mitmproxy/test_certs.py	200	x	x	x	key = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+test/mitmproxy/test_certs.py	215	x			.sign(private_key=key, algorithm=hashes.SHA256())	y
+test/mitmproxy/test_certs.py	227	x	x	x	rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+test/mitmproxy/test_certs.py	248	x	x	x	key = rsa.generate_private_key(public_exponent=65537, key_size=2048)	y
+test/mitmproxy/test_certs.py	262	x			.sign(private_key=key, algorithm=hashes.SHA256())	y
+test/mitmproxy/test_certs.py	312		x		assert c2.keyinfo == ("RSA", 2048)	n
+test/mitmproxy/test_certs.py	339		x		("text_cert", "RSA", 1024),	n
+test/mitmproxy/test_certs.py	340		x		("dsa_cert.pem", "DSA", 1024),	n
+web/src/js/__tests__/ducks/_tflow.ts	108		x		"RSA",	n
+web/src/js/ducks/_options_gen.ts	86		x		tls_ecdh_curve_client: string | undefined;	n
+web/src/js/ducks/_options_gen.ts	87		x		tls_ecdh_curve_server: string | undefined;	n
+web/src/js/ducks/_options_gen.ts	196		x		tls_ecdh_curve_client: undefined,	n
+web/src/js/ducks/_options_gen.ts	197		x		tls_ecdh_curve_server: undefined,	n
+examples/contrib/check_ssl_pinning.py	60				cert.sign(privkey, "sha256")	y

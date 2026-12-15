@@ -1,0 +1,361 @@
+{
+ "versions": {
+  "pqscan": "0.1.0",
+  "pqc_posture": "0.4.0"
+ },
+ "details": {
+  "pqscan": {
+   "missed": [
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 45,
+     "hard": true
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 44,
+     "hard": true
+    },
+    {
+     "path": "repo_ts_webcrypto/src/jose.ts",
+     "line": 9,
+     "hard": false
+    }
+   ],
+   "false_alarms": [
+    {
+     "path": "repo_ts_webcrypto/src/jose.ts",
+     "line": 8
+    }
+   ]
+  },
+  "pqc_posture": {
+   "missed": [
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 10,
+     "hard": false
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 16,
+     "hard": false
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 34,
+     "hard": false
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 41,
+     "hard": true
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 45,
+     "hard": true
+    },
+    {
+     "path": "repo_js_api/test/keys.test.js",
+     "line": 4,
+     "hard": false
+    },
+    {
+     "path": "repo_js_api/vendor/sshlib/keys.js",
+     "line": 3,
+     "hard": false
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 22,
+     "hard": false
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 33,
+     "hard": false
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 44,
+     "hard": true
+    },
+    {
+     "path": "repo_py_tls/config/nginx.conf",
+     "line": 4,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 9,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 18,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 26,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 14,
+     "hard": false
+    },
+    {
+     "path": "repo_ts_webcrypto/src/e2ee.ts",
+     "line": 11,
+     "hard": false
+    }
+   ],
+   "false_alarms": [
+    {
+     "path": "repo_clean/src/hashing.py",
+     "line": 3
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 3
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 12
+    },
+    {
+     "path": "repo_py_auth/examples/demo.py",
+     "line": 1
+    },
+    {
+     "path": "repo_py_tls/config/nginx.conf",
+     "line": 3
+    },
+    {
+     "path": "repo_py_tls/config/pq_ready.conf",
+     "line": 2
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 1
+    },
+    {
+     "path": "repo_ts_webcrypto/src/e2ee.ts",
+     "line": 1
+    }
+   ]
+  },
+  "regex_naive": {
+   "missed": [
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 41,
+     "hard": true
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 22,
+     "hard": false
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 33,
+     "hard": false
+    },
+    {
+     "path": "repo_py_auth/auth/legacy.py",
+     "line": 8,
+     "hard": false
+    },
+    {
+     "path": "repo_py_auth/examples/demo.py",
+     "line": 5,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 9,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 22,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 10,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 14,
+     "hard": false
+    }
+   ],
+   "false_alarms": [
+    {
+     "path": "repo_clean/src/hashing.py",
+     "line": 3
+    },
+    {
+     "path": "repo_clean/src/hashing.py",
+     "line": 11
+    },
+    {
+     "path": "repo_clean/src/utils.js",
+     "line": 4
+    },
+    {
+     "path": "repo_clean/src/utils.js",
+     "line": 5
+    },
+    {
+     "path": "repo_clean/src/utils.js",
+     "line": 6
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 5
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 6
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 7
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 21
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 22
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 3
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 8
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 10
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 11
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 12
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 38
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 39
+    },
+    {
+     "path": "repo_py_auth/examples/demo.py",
+     "line": 1
+    },
+    {
+     "path": "repo_py_auth/tests/test_keys.py",
+     "line": 1
+    },
+    {
+     "path": "repo_py_tls/config/nginx.conf",
+     "line": 5
+    },
+    {
+     "path": "repo_py_tls/config/pq_ready.conf",
+     "line": 1
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 2
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 5
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 17
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 2
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 5
+    },
+    {
+     "path": "repo_ts_webcrypto/src/e2ee.ts",
+     "line": 1
+    }
+   ]
+  },
+  "regex_calls": {
+   "missed": [
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 16,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/config/app.yaml",
+     "line": 2,
+     "hard": false
+    },
+    {
+     "path": "repo_py_tls/tls/kex.py",
+     "line": 14,
+     "hard": false
+    },
+    {
+     "path": "repo_ts_webcrypto/src/e2ee.ts",
+     "line": 11,
+     "hard": false
+    },
+    {
+     "path": "repo_ts_webcrypto/src/e2ee.ts",
+     "line": 32,
+     "hard": false
+    }
+   ],
+   "false_alarms": [
+    {
+     "path": "repo_clean/src/hashing.py",
+     "line": 3
+    },
+    {
+     "path": "repo_js_api/src/keys.js",
+     "line": 3
+    },
+    {
+     "path": "repo_py_auth/auth/keys.py",
+     "line": 3
+    },
+    {
+     "path": "repo_py_tls/tls/pycrypto.py",
+     "line": 1
+    },
+    {
+     "path": "repo_ts_webcrypto/src/jose.ts",
+     "line": 1
+    }
+   ]
+  }
+ }
+}

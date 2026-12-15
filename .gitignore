@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.sarif
+.venv/
+run_report.txt
+bench/real/
+bench/holdout_repos/

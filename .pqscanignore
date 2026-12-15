@@ -1,0 +1,6 @@
+# files that intentionally contain quantum-vulnerable crypto
+bench/corpus/
+src/pqscan/templates/
+tests/
+demo/
+src/pqscan/rules.json

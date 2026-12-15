@@ -1,0 +1,50 @@
+name: pqscan
+description: Fail a pull request when it introduces new quantum-vulnerable public-key crypto, and show all findings in the Security tab.
+author: Mathijs Deelen
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  path:
+    description: Directory to scan, relative to the repository root.
+    default: "."
+  fail-on:
+    description: Fail when a NEW finding at or above this severity appears (low, medium, high). Existing findings never fail the build.
+    default: high
+  upload-sarif:
+    description: Upload SARIF to GitHub code scanning (needs `security-events: write`).
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install pqscan
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+
+    - name: Scan
+      id: scan
+      shell: bash
+      continue-on-error: true
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: bash "${{ github.action_path }}/scripts/pr_gate.sh" "${{ inputs.path }}" "$BASE_SHA" "${{ inputs.fail-on }}" pqscan.sarif
+
+    - name: Upload SARIF
+      if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles('pqscan.sarif') != '' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: pqscan.sarif
+        category: pqscan
+
+    - name: Fail if new findings
+      if: ${{ steps.scan.outcome == 'failure' }}
+      shell: bash
+      run: |
+        echo "::error::pqscan found new quantum-vulnerable cryptography in this change. See the log above and the Security tab."
+        exit 1

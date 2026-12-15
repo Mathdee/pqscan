@@ -1,0 +1,7 @@
+repo	path	line	source	truth
+certbot	certbot-ci/src/certbot_integration_tests/utils/misc.py	238	.sign(key, hashes.SHA256())	
+paramiko	tests/test_client.py	613	host_key = paramiko.RSAKey.generate(2048)	
+paramiko	tests/test_ssh_exception.py	61	wanted_key = RSAKey.generate(2048)	
+paramiko	tests/test_ssh_exception.py	60	got_key = RSAKey.generate(2048)	
+sigstore-python	test/unit/verify/test_verifier.py	505	.sign(_CA_KEY, hashes.SHA384())	
+sigstore-python	test/unit/verify/test_verifier.py	547	.sign(_CA_KEY, hashes.SHA384())	

@@ -1,0 +1,59 @@
+path	line	pqscan	regex_naive	regex_calls	source	truth
+package-lock.json	1307		x		"node_modules/ecdsa-sig-formatter": {	n
+package-lock.json	1309		x		"resolved": "https://registry.npmjs.org/ecdsa-sig-formatter/-/ecdsa-sig-formatter-1.0.11.tgz",	n
+package-lock.json	1936		x		"ecdsa-sig-formatter": "1.0.11",	n
+src/middleware/jwks-auth.middleware.ts	63		x		// Bearer tokens are validated against the remote JWKS (RS256)	n
+src/models/auth-config.model.ts	42		x		* - Generates/loads an RSA-2048 keypair and signs JWTs with RS256	n
+src/models/auth-config.model.ts	51		x		* signs with RS256 and a JWKS endpoint is auto-registered.	n
+src/models/auth-config.model.ts	58		x		* PEM-encoded RSA private key. If omitted a keypair is auto-generated	n
+src/models/auth-config.model.ts	65		x		* PEM-encoded RSA public key. Auto-derived from `privateKey` if omitted.	n
+src/models/auth-config.model.ts	92		x		* In IdP mode the refresh token is also signed with RS256 using the same private key.	n
+src/router/auth.router.ts	1000			x	const kp = JwksService.generateKeypair();	n
+src/services/jwks.service.ts	145		x		* Generate an RSA-2048 keypair.	n
+src/services/jwks.service.ts	148			x	static generateKeypair(): { privateKey: string; publicKey: string } {	n
+src/services/jwks.service.ts	149	x	x	x	const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {	y
+src/services/jwks.service.ts	166		x		* Convert a PEM-encoded RSA public key to JWK format.	n
+src/services/jwks.service.ts	174		x	x	alg: 'RS256',	y
+src/services/jwks.service.ts	182		x		* Build a full JWKS document from a PEM-encoded RSA public key.	n
+src/services/jwks.service.ts	196		x		* Convert a JWK (`n`, `e` fields) to an RSA public key PEM string	n
+src/services/token.service.ts	76		x		* Generate an RS256-signed token pair for IdP mode.	n
+src/services/token.service.ts	96		x		'auto-generating an ephemeral RSA keypair. ' +	n
+src/services/token.service.ts	103			x	const kp = JwksService.generateKeypair();	n
+src/services/token.service.ts	123	x			const accessToken = jwt.sign(idpClaims, privateKeyPem, {	y
+src/services/token.service.ts	124		x	x	algorithm: 'RS256',	y
+src/services/token.service.ts	129		x		// Refresh token also RS256-signed, with a longer expiry.	n
+src/services/token.service.ts	131	x			const refreshToken = jwt.sign(idpClaims, privateKeyPem, {	y
+src/services/token.service.ts	132		x	x	algorithm: 'RS256',	y
+src/services/token.service.ts	178	x	x	x	const payload = jwt.verify(token, publicKeyPem, { algorithms: ['RS256'] }) as AccessTokenPayload;	y
+tests/jwks-auth.middleware.test.ts	10		x		/** Generate an RS256-signed token using the given private key. */	n
+tests/jwks-auth.middleware.test.ts	18	x			return jwt.sign(restPayload, privateKey, {	y
+tests/jwks-auth.middleware.test.ts	19		x	x	algorithm: 'RS256',	y
+tests/jwks-auth.middleware.test.ts	35			x	keypair = JwksService.generateKeypair();	n
+tests/jwks-auth.middleware.test.ts	83		x		it('accepts a valid RS256 Bearer token and sets req.user', async () => {	n
+tests/jwks-auth.middleware.test.ts	131	x			const token = jwt.sign(	y
+tests/jwks-auth.middleware.test.ts	139		x	x	{ algorithm: 'RS256', keyid: 'provisioner-key-1' } as any,	y
+tests/jwks.service.test.ts	13			x	describe('generateKeypair', () => {	n
+tests/jwks.service.test.ts	15			x	const { privateKey, publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	21			x	const kp1 = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	22			x	const kp2 = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	30			x	const { privateKey, publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	40			x	({ publicKey } = JwksService.generateKeypair());	n
+tests/jwks.service.test.ts	45		x		expect(jwk.kty).toBe('RSA');	n
+tests/jwks.service.test.ts	47		x		expect(jwk.alg).toBe('RS256');	n
+tests/jwks.service.test.ts	61			x	const { publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	65		x		expect(doc.keys[0].kty).toBe('RSA');	n
+tests/jwks.service.test.ts	69			x	const { publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	75			x	const { publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	83			x	const { publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	127		x		it('generateIdProviderTokenPair produces RS256-signed tokens', () => {	n
+tests/jwks.service.test.ts	129			x	const { privateKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	147		x		// Header should declare RS256 and contain kid	n
+tests/jwks.service.test.ts	149		x		expect(decoded!.header.alg).toBe('RS256');	n
+tests/jwks.service.test.ts	176			x	const { privateKey, publicKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	214			x	const { privateKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	230		x		expect(decoded!.header.alg).toBe('RS256');	n
+tests/jwks.service.test.ts	255		x		expect(warnSpy.mock.calls[0][0]).toContain('ephemeral RSA keypair');	n
+tests/jwks.service.test.ts	295			x	const { privateKey } = JwksService.generateKeypair();	n
+tests/jwks.service.test.ts	314		x		expect(res.body.keys[0].kty).toBe('RSA');	n
+tests/jwks.service.test.ts	315		x		expect(res.body.keys[0].alg).toBe('RS256');	n
+tests/jwks.service.test.ts	320			x	const { privateKey } = JwksService.generateKeypair();	n
