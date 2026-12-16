@@ -18,8 +18,6 @@ MEDIUM  55  app/server.py:29  RSA (JWT) [signature] (production)  PQ-a1293ec1
 4 findings: 2 high, 2 medium, 0 low
 ```
 
-A recorded session of an agent using the server is in [docs/demo-transcript.txt](docs/demo-transcript.txt).
-
 ## Use it
 
 ```bash
